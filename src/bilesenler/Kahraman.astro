@@ -10,7 +10,7 @@ const k = metinler[dil].kahraman;
 ---
 <section class="kahraman" data-isik aria-labelledby="ana-baslik">
   <Isikli ilk alt={dil === 'tr' ? 'Lambaderi ve tavan ışıkları yanan, mavi koltuklu bir salon' : 'Living room with a blue sofa, the floor lamp and ceiling lights on'} sizes="(min-width: 60rem) max(100vw, 1240px), 760px" />
-  <div class="blok cam cam-koyu" data-kir="90"></div>
+  <div class="blok cam cam-koyu" data-kir="150" data-bulanik="6"></div>
   <div class="kap ic">
     <div class="yazi">
       <p class="ust-yazi">{k.ust}</p>
@@ -27,7 +27,7 @@ const k = metinler[dil].kahraman;
   .kahraman > :global(.isikli) { -webkit-mask: linear-gradient(#000 82%, transparent); mask: linear-gradient(#000 82%, transparent); background: none; }
   .kahraman > :global(.isikli)::after { content: ''; position: absolute; inset: 0; background: var(--perde); opacity: 0.55; }
   .ic { position: relative; display: grid; grid-template-rows: 30rem auto; padding-block: 0 1.25rem; }
-  .blok { position: absolute; inset: 27.2rem 0.75rem 0.75rem; }
+  .blok { background: linear-gradient(160deg, rgb(255 255 255 / 0.08), transparent 40%), rgb(50 62 73 / 0.7); position: absolute; inset: 27.2rem 0.75rem 0.75rem; }
   .panel-yeri { grid-row: 1; align-self: end; margin: 0 -0.25rem -1rem; }
   .yazi { grid-row: 2; padding: 2.4rem 0.6rem 2.2rem; }
   .ust-yazi { display: flex; align-items: center; gap: var(--b4); font-size: var(--yazi-3); font-weight: 600; letter-spacing: 0.1em; color: var(--beyaz); }

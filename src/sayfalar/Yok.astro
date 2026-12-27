@@ -13,7 +13,7 @@ const m = metinler[dil].yok;
   {dil === 'tr' && <script is:inline define:vars={{ en: adres('en/'), hedef: sayfa('yok', 'en') }}>if (location.pathname.startsWith(en)) location.replace(hedef);</script>}
   <section class="yok" aria-labelledby="ana-baslik">
     <div class="foto"><span class="karanlik"></span><Image src={gorsel} alt={dil === 'tr' ? 'Karanlıkta duran ampuller ve kamera' : 'Bulbs and a camera in the dark'} widths={[420, 640, 828, 1117]} sizes="(min-width: 60rem) 65vw, 100vw" quality={62} loading="eager" fetchpriority="high" /></div>
-    <div class="blok cam cam-koyu" data-kir="80"></div>
+    <div class="blok cam cam-koyu" data-kir="130"></div>
     <div class="kap"><div class="yazi">
       <p class="ust-yazi">{m.ust}</p><h1 id="ana-baslik"><em>{m.yesil}</em> {m.son}</h1><p class="metin">{m.metin}</p>
       <Buton href={sayfa('anasayfa', dil)}>{m.buton}</Buton>

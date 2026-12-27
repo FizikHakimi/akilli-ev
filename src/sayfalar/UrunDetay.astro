@@ -23,7 +23,7 @@ const veri = [
 <Sayfa dil={dil} etkin="urunler" digerAdres={urunAdresi(u, digerDil(dil))} veri={veri} baslik={`${u.ad[dil]} | ${m.siteAdi}`} aciklama={`${u.ozet[dil]} ${u.ozellik[dil].join(', ')}.`}>
   <section class="giris" aria-labelledby="ana-baslik" style={`--arka:url(${arka})`}>
     <div class="resim" data-egil><span class="halka cam cam-nane"></span><Image src={u.gorsel} alt={u.alt[dil]} width={u.gorsel.width} quality={84} loading="eager" fetchpriority="high" /></div>
-    <div class="blok cam cam-koyu" data-kir="80"></div>
+    <div class="blok cam cam-koyu" data-kir="130"></div>
     <div class="kap"><div class="yazi">
       <a class="geri" href={sayfa('urunler', dil)}><Simge ad="sol" boy={18} /> {m.urun.geri}</a>
       <p class="tur">{turAdi(u.tur, dil)}</p>
