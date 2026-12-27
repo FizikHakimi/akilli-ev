@@ -18,7 +18,9 @@ Işık, ısı ve güvenlik cihazlarını oda oda tanıtan, Türkçe ve İngilizc
 
 - [Astro](https://astro.build) (statik HTML üretir), TypeScript, düz CSS
 - Cam efekti: CSS `backdrop-filter` ve SVG kırılma filtresi, elle yazıldı (`src/betikler/cam.ts`)
-- Değişen salon ışığı: tek fotoğraftan `araclar/isik.py` ile üretilen katmanlar
+- Değişen salon: tek fotoğraftan `araclar/isik.py` ile üretilen gündüz, gece, lamba, spot ve LED katmanları; pencere ve stor perde de aynı programla çizildi
+- Telefon: sahne, perde, lamba ve LED ayarı fotoğrafla aynı durumu paylaşır (`src/betikler/isik.ts`)
+- Tanıtım filmi: sitenin gerçek sayfaları Playwright ile kare kare çizilir, ffmpeg ile birleştirilir, müziği Python üretir (`araclar/film/`)
 - Work Sans ve Roboto, siteyle birlikte sunulur (Fontsource)
 - Görseller derlemede WebP'ye çevrilir ve ekran boyuna göre seçilir
 
@@ -38,6 +40,15 @@ Yayın adresi derlerken verilir:
 ```bash
 SITE=https://alan-adi.com npm run build
 SITE=https://kullanici.github.io BASE=/repo-adi/ npm run build
+```
+
+Filmi yeniden üretmek (Playwright, ffmpeg ve Python gerekir):
+
+```bash
+npm run build
+araclar/film/hepsi.sh kareler
+python3 araclar/film/ses.py ses.wav
+araclar/film/kur.sh kareler tr ses.wav src/assets/tanitim-tr.mp4
 ```
 
 ## Klasörler

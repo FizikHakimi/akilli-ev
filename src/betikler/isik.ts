@@ -34,7 +34,7 @@ document.querySelectorAll<HTMLElement>('[data-isik]').forEach((alan) => {
     hepsi<HTMLInputElement>('[data-ayar]').forEach((i) => {
       const v = Math.round((i.dataset.ayar === 'perde' ? 1 - d.perde : d[i.dataset.ayar as 'lamba' | 'led']) * 100);
       i.value = String(v); i.style.setProperty('--v', `${v}%`); i.style.setProperty('--p', String(v / 100));
-      const y = i.closest('label')!.querySelector('[data-yuzde]'); if (y) y.textContent = `%${v}`;
+      const y = i.closest('label')!.querySelector('[data-yuzde]'); if (y) y.textContent = document.documentElement.lang === 'en' ? `${v}%` : `%${v}`;
     });
     hepsi('[data-bolge]').forEach((b) => b.setAttribute('aria-pressed', String(d.bolge.includes((b as HTMLElement).dataset.bolge as Bolge))));
     hepsi('[data-spot]').forEach((b) => b.setAttribute('aria-pressed', String(d.spot > 0)));

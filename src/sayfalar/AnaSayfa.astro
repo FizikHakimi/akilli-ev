@@ -3,6 +3,7 @@ import Sayfa from '../duzen/Sayfa.astro';
 import Kahraman from '../bilesenler/Kahraman.astro';
 import OdalarBolumu from '../bilesenler/OdalarBolumu.astro';
 import UrunListesi from '../bilesenler/UrunListesi.astro';
+import Film from '../bilesenler/Film.astro';
 import Kapanis from '../bilesenler/Kapanis.astro';
 import { sayfa, type Dil } from '../icerik/yollar';
 import { metinler } from '../icerik/metinler';
@@ -14,5 +15,6 @@ const veri = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: meti
   <Kahraman dil={dil} />
   <OdalarBolumu dil={dil} />
   <UrunListesi dil={dil} enCok={4} />
+  <Film dil={dil} />
   <Kapanis dil={dil} />
 </Sayfa>

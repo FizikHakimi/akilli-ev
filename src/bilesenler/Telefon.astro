@@ -7,6 +7,7 @@ import Sahneler from './Sahneler.astro';
 import Renkler from './Renkler.astro';
 const { dil } = Astro.props as { dil: Dil };
 const m = metinler[dil].isik;
+const yuzde = (n: number) => (dil === 'en' ? `${n}%` : `%${n}`);
 const bolgeler = [['t', m.tavan], ['k', m.koltuk], ['p', m.perdeUstu]] as const;
 ---
 <div class="telefon" id="telefon" role="group" aria-label={m.telefonAd} tabindex="-1" data-telefon>
@@ -16,10 +17,10 @@ const bolgeler = [['t', m.tavan], ['k', m.koltuk], ['p', m.perdeUstu]] as const;
       <button class="kapat" type="button" data-telefon-kapat aria-label={m.telefonKapat}><Simge ad="arti" boy={20} /></button>
       <p class="ad">{m.salon}<small>{m.salonAlt}</small></p>
       <Sahneler dil={dil} ad="telefon" />
-      <label class="satir"><span><Simge ad="stor" /> {m.perde} <b data-yuzde>%0</b></span><input class="ayar" type="range" min="0" max="100" value="0" style="--v:0%" data-ayar="perde" /></label>
-      <label class="satir"><span><Simge ad="aksam" /> {m.lamba} <b data-yuzde>%100</b></span><input class="ayar sicak" type="range" min="0" max="100" value="100" data-ayar="lamba" /></label>
+      <label class="satir"><span><Simge ad="stor" /> {m.perde} <b data-yuzde>{yuzde(0)}</b></span><input class="ayar" type="range" min="0" max="100" value="0" style="--v:0%" data-ayar="perde" /></label>
+      <label class="satir"><span><Simge ad="aksam" /> {m.lamba} <b data-yuzde>{yuzde(100)}</b></span><input class="ayar sicak" type="range" min="0" max="100" value="100" data-ayar="lamba" /></label>
       <div class="satir led">
-        <label><span><Simge ad="led" /> {m.led} <b data-yuzde>%42</b></span><input class="ayar renkli" type="range" min="0" max="100" value="42" style="--v:42%" data-ayar="led" /></label>
+        <label><span><Simge ad="led" /> {m.led} <b data-yuzde>{yuzde(42)}</b></span><input class="ayar renkli" type="range" min="0" max="100" value="42" style="--v:42%" data-ayar="led" /></label>
         <Renkler dil={dil} ad="telefon" />
         <div class="cipler">{bolgeler.map(([b, ad]) => <button type="button" data-bolge={b} data-ad={`LED, ${ad}`} data-acik={m.acik} data-kapali={m.kapali} aria-pressed={b === 't' ? 'true' : 'false'}>{ad}</button>)}</div>
       </div>
@@ -29,7 +30,7 @@ const bolgeler = [['t', m.tavan], ['k', m.koltuk], ['p', m.perdeUstu]] as const;
 </div>
 <style>
   .telefon { perspective: 1400px; width: 18.25rem; }
-  .telefon:focus { outline: none; }
+  .telefon:focus, .telefon:focus-visible { outline: none; box-shadow: none; }
   .govde { padding: 0.55rem; border-radius: 3rem; background: linear-gradient(135deg, #8b95a0, #2b333b 18%, #14191e 50%, #3a444e 82%, #a3adb7); box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / 0.25), inset 0 0 6px 2px rgb(0 0 0 / 0.6), 0 40px 70px -20px rgb(0 0 0 / 0.65), 0 10px 26px rgb(0 0 0 / 0.35); }
   .ekran { position: relative; overflow: hidden; display: grid; gap: 0.5rem; padding: 0.7rem 0.75rem 0.85rem; border-radius: 2.5rem; background: radial-gradient(14rem 11rem at 85% 0%, color-mix(in srgb, var(--ekran-renk, rgb(92 204 107)) 36%, transparent), transparent), radial-gradient(12rem 12rem at 0% 100%, rgb(70 120 255 / 0.2), transparent), #1d262e; color: var(--beyaz); }
   .ekran::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: linear-gradient(118deg, rgb(255 255 255 / 0.12), transparent 26%); }

@@ -16,7 +16,7 @@ const m = metinler[dil].isik;
     <button class="hap oynat" type="button" data-oynat aria-pressed="false"><Simge ad="oynat" boy={18} /><Simge ad="dur" boy={18} />{m.oynat}</button>
     <button class="hap tel" type="button" data-telefon-ac aria-expanded="false" aria-controls="telefon"><Simge ad="telefon" boy={18} />{m.telefon}</button>
   </> : <>
-    <label class="kisici"><span>{m.lamba} <b data-yuzde>%100</b></span><input class="ayar" type="range" min="0" max="100" value="100" data-ayar="lamba" /></label>
+    <label class="kisici"><span>{m.lamba} <b data-yuzde>{dil === 'en' ? '100%' : '%100'}</b></span><input class="ayar" type="range" min="0" max="100" value="100" data-ayar="lamba" /></label>
     <div class="renk-yeri"><Renkler dil={dil} ad="kumanda" /></div>
   </>}
   <Oklar onceki={m.onceki} sonraki={m.sonraki} />
@@ -25,7 +25,9 @@ const m = metinler[dil].isik;
 <style>
   .panel { background: linear-gradient(160deg, rgb(255 255 255 / 0.1), transparent 45%), rgb(42 52 62 / 0.56); display: grid; grid-template-columns: 1fr auto; align-items: center; gap: var(--b2) var(--b3); padding: 0.6rem; border-radius: 1.75rem; }
   .panel > :global(.sahneler) { grid-column: 1 / -1; }
-  .telefonlu { grid-template-columns: 1fr 1fr auto; gap: var(--b2); }
+  .telefonlu { grid-template-columns: 1fr auto auto; gap: 0.4rem; }
+  .telefonlu .hap { gap: 0.3rem; padding-inline: 0.55rem; font-size: 0.875rem; }
+  @media (max-width: 23.4rem) { .telefonlu { grid-template-columns: 1fr 1fr; } .telefonlu > :global(.oklar) { display: none; } }
   .hap { display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem; min-height: var(--dokunma); padding: 0 0.7rem; border: 0; border-radius: var(--kose-hap); background: rgb(255 255 255 / 0.16); box-shadow: inset 0 1px 1px rgb(255 255 255 / 0.45), inset 0 -6px 10px -7px rgb(255 255 255 / 0.5); font-size: 0.9375rem; font-weight: 600; color: var(--beyaz); white-space: nowrap; transition: background var(--hizli); }
   .hap:hover { background: rgb(255 255 255 / 0.28); }
   .hap:focus-visible { outline: 3px solid var(--beyaz); outline-offset: 2px; box-shadow: none; }
@@ -40,7 +42,7 @@ const m = metinler[dil].isik;
   @media (min-width: 60rem) {
     .panel { display: flex; gap: var(--b4); padding: 0.7rem; border-radius: 2.1rem; }
     .telefonlu { gap: var(--b2); }
-    .hap { min-height: 3.4rem; padding-inline: 1.1rem; }
+    .telefonlu .hap { gap: 0.45rem; min-height: 3.4rem; padding-inline: 1.1rem; font-size: 0.9375rem; }
     .kisici { width: 8.5rem; padding: 0; }
     .renk-yeri { display: none; }
     .panel > :global(.sahneler) { min-width: 14.6rem; }

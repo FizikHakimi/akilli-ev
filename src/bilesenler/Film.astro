@@ -1,0 +1,64 @@
+---
+// Tanıtım filmi. Sayfa açılırken yalnız kapak resmi iner; video, düğmeye basılınca yüklenir.
+import { Image, getImage } from 'astro:assets';
+import kapakTr from '../assets/film-kapak-tr.jpg';
+import kapakEn from '../assets/film-kapak-en.jpg';
+import filmTr from '../assets/tanitim-tr.mp4?url';
+import filmEn from '../assets/tanitim-en.mp4?url';
+import { metinler } from '../icerik/metinler';
+import { satirlar, kisa, sure } from '../icerik/film';
+import type { Dil } from '../icerik/yollar';
+import Simge from './Simge.astro';
+const { dil } = Astro.props as { dil: Dil };
+const m = metinler[dil].film;
+const kapak = dil === 'tr' ? kapakTr : kapakEn;
+const film = dil === 'tr' ? filmTr : filmEn;
+const altyazi = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/film/altyazi-${dil}.vtt`;
+const buyuk = await getImage({ src: kapak, width: 1280, format: 'jpg', quality: 80 });
+const veri = { '@context': 'https://schema.org', '@type': 'VideoObject', name: m.baslikDuz, description: m.alt, thumbnailUrl: new URL(buyuk.src, Astro.site).href, contentUrl: new URL(film, Astro.site).href, uploadDate: '2026-12-27T17:00:00+03:00', duration: sure, inLanguage: dil };
+---
+<section class="film" aria-labelledby="film-baslik">
+  <div class="kap">
+    <div class="bas"><h2 class="baslik" id="film-baslik">{m.on} <em>{m.yesil}</em> {m.son}</h2><p class="alt-baslik">{m.alt}</p></div>
+    <div class="cerceve" data-film={film} data-altyazi={altyazi} data-dil={dil} data-dil-ad={m.altyazi} data-ad={m.baslikDuz}>
+      <Image src={kapak} alt="" widths={[480, 800, 1240]} sizes="(min-width: 78rem) 1180px, 100vw" quality={66} loading="lazy" />
+      <button type="button" class="baslat"><span class="yuvar"><Simge ad="oynat" boy={38} /></span><span class="cam cam-koyu etiket">{m.izle}</span></button>
+      <noscript><a class="duz" href={film}>{m.izle}</a></noscript>
+    </div>
+    <details><summary>{m.metin}</summary><ol>{satirlar[dil].map(([a, , s]) => <li><time>{kisa(a)}</time> {s}</li>)}</ol></details>
+  </div>
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(veri)} />
+</section>
+<style>
+  .film { padding-top: 3.5rem; }
+  .bas { margin-bottom: 1.75rem; }
+  .cerceve { position: relative; overflow: hidden; aspect-ratio: 16 / 9; border-radius: calc(var(--kose-panel) + 0.25rem); background: #1d262e; box-shadow: 0 30px 60px -28px rgb(24 34 43 / 0.55); }
+  .cerceve > :global(img), .cerceve > :global(video) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .cerceve > :global(video) { object-fit: contain; background: #000; }
+  .cerceve > :global(video:focus-visible) { outline: 3px solid var(--yesil-basili); outline-offset: -3px; }
+  .baslat { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; padding: 0 0 0 42%; gap: 0.6rem; width: 100%; border: 0; border-radius: inherit; background: none; color: var(--beyaz); cursor: pointer; }
+  .yuvar { display: grid; place-items: center; width: 4.25rem; height: 4.25rem; padding-left: 4px; border-radius: 50%; background: linear-gradient(160deg, rgb(255 255 255 / 0.5), rgb(255 255 255 / 0.12) 60%), rgb(61 154 66 / 0.9); box-shadow: inset 0 1.5px 1px rgb(255 255 255 / 0.8), inset 0 -8px 14px -6px rgb(255 255 255 / 0.5), 0 14px 34px rgb(0 0 0 / 0.4); transition: transform var(--orta, 300ms) var(--egri); }
+  .baslat:hover .yuvar { transform: scale(1.08); }
+  .baslat:focus-visible { outline: 3px solid var(--beyaz); outline-offset: -8px; }
+  .etiket { position: relative; padding: 0.45rem 1.1rem; border-radius: var(--kose-hap); font-weight: 600; font-size: 0.9375rem; line-height: 1.5; white-space: nowrap; }
+  .duz { position: absolute; inset: auto auto 1rem 1rem; padding: 0.75rem 1rem; background: var(--beyaz); }
+  :global(html:not(.js)) .baslat { display: none; }
+  details { margin-top: 1rem; }
+  summary { display: inline-flex; align-items: center; gap: 0.5rem; min-height: var(--dokunma); font-weight: 600; color: var(--yesil-basili); cursor: pointer; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary::before { content: ''; width: 0.5rem; height: 0.5rem; margin-right: 0.15rem; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(-45deg); transition: transform var(--hizli); }
+  details[open] summary::before { transform: rotate(45deg); }
+  ol { display: grid; gap: 0.5rem; max-width: 46rem; margin: 0.5rem 0 0; padding: 0; list-style: none; }
+  li { display: grid; grid-template-columns: 3rem 1fr; }
+  time { font-weight: 600; color: var(--baslik); font-variant-numeric: tabular-nums; }
+  @media (min-width: 60rem) { .film { padding-top: 0; } .baslat { gap: 0.9rem; } .yuvar { width: 6.5rem; height: 6.5rem; } .etiket { font-size: 1.125rem; } }
+</style>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-film]').forEach((c) => c.querySelector('button')!.addEventListener('click', (e) => {
+    const v = document.createElement('video'), t = document.createElement('track'), d = c.dataset;
+    Object.assign(v, { src: d.film, controls: true, playsInline: true, autoplay: true, tabIndex: 0 });
+    v.setAttribute('aria-label', d.ad!);
+    Object.assign(t, { kind: 'captions', src: d.altyazi, srclang: d.dil, label: d.dilAd });
+    v.append(t); (e.currentTarget as HTMLElement).replaceWith(v); v.focus({ preventScroll: true }); v.play().catch(() => {});
+  }));
+</script>

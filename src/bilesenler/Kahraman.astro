@@ -38,7 +38,7 @@ const k = metinler[dil].kahraman;
   h1 em { font-style: normal; color: var(--yesil-acik); }
   h1 span { display: block; }
   .metin { max-width: 23rem; margin-block: var(--b4) var(--b5); color: var(--arduvaz-yazi); }
-  .telefon-yeri { position: absolute; z-index: 6; top: 17rem; left: 50%; transform: translateX(-50%); pointer-events: none; }
+  .telefon-yeri { position: absolute; z-index: 6; top: 17rem; left: 0; right: 0; width: max-content; margin-inline: auto; pointer-events: none; }
   .telefon-yeri > :global(*) { pointer-events: auto; }
   @media (min-width: 40rem) and (max-width: 59.99rem) { .panel-yeri { justify-self: end; width: 24rem; } }
 
@@ -49,7 +49,7 @@ const k = metinler[dil].kahraman;
     .blok { inset: 1rem auto 1rem 1rem; width: calc(35.4% - 1rem); border-radius: 2.75rem; }
     .ic { position: static; grid-template-rows: 1fr; padding-block: 0; }
     .yazi { grid-row: 1; position: relative; align-self: start; padding: clamp(10.5rem, 14.9vw, 13.4rem) 0 4rem; }
-    .telefon-yeri { top: 7rem; left: auto; right: max(var(--kenar), calc((100% - var(--kap)) / 2)); transform: none; }
+    .telefon-yeri { top: 7rem; left: auto; right: max(var(--kenar), calc((100% - var(--kap)) / 2)); margin: 0; }
     .panel-yeri { position: absolute; right: max(var(--kenar), calc((100% - var(--kap)) / 2)); bottom: 1.9rem; margin: 0; }
     .ust-yazi { text-transform: uppercase; letter-spacing: 0.06em; }
     .ust-yazi::after { width: 6.9rem; margin-left: var(--b3); }
@@ -57,5 +57,5 @@ const k = metinler[dil].kahraman;
     h1 em { text-shadow: none; }
     .metin { width: min(23rem, 28vw); margin-block: 1.75rem 2.25rem; }
   }
-  @media (min-width: 80rem) { .kahraman { min-height: clamp(50rem, 56.7vw, 56rem); } .telefon-yeri { top: 7.4rem; right: auto; left: max(43.9%, 35.5rem); } }
+  @media (min-width: 80rem) { .kahraman { min-height: clamp(50rem, 56.7vw, 56rem); } .telefon-yeri { top: 7.4rem; right: auto; left: max(43.9%, 35.5rem, calc((100% - var(--kap)) / 2 + 31.75rem)); } }
 </style>
