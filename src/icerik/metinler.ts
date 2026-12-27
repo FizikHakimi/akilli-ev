@@ -15,7 +15,7 @@ const tr = {
     buton: 'Ürünleri Gör',
   },
   odalarBolumu: { on: 'Her', yesil: 'Oda', son: 'Hazır', alt: 'Akıllı ev düzenini oda oda kuruyoruz' },
-  urunlerBolumu: { yesil: 'Ürünlerimiz', on: '', son: '', tumunu: 'Tümünü Gör', suz: 'Ürünleri süz' },
+  urunlerBolumu: { yesil: 'Akıllı', on: '', son: 'Ürünler', tumunu: 'Tümünü Gör', suz: 'Ürünleri süz' },
   kapanis: { baslik: 'Hangi odadan başlamak istersiniz?', metin: 'Evinizi birkaç cümleyle anlatın, size uygun cihaz listesini birlikte çıkaralım.', buton: 'Bize Yazın' },
   odalarSayfasi: {
     ust: 'Oda oda', yesil: 'Yaşayan', son: 'Odalar', metin: 'Her odanın ihtiyacı ayrı. Önce ne istediğinize bakıyoruz, sonra cihaz seçiyoruz.',
