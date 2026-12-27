@@ -35,13 +35,14 @@ const m = metinler[dil].isik;
   .kisici { position: relative; display: block; padding-left: 0.6rem; }
   .kisici span { display: flex; justify-content: space-between; font-size: var(--yazi-kucuk); font-weight: 600; line-height: 1.2; color: var(--beyaz); }
   b { font-weight: 600; font-variant-numeric: tabular-nums; }
-  .renk-yeri { display: none; }
+  .renk-yeri { grid-column: 1 / -1; padding-inline: 0.2rem; }
   :global(html:not(.js)) .panel { display: none; }
   @media (min-width: 60rem) {
     .panel { display: flex; gap: var(--b4); padding: 0.7rem; border-radius: 2.1rem; }
     .telefonlu { gap: var(--b2); }
     .hap { min-height: 3.4rem; padding-inline: 1.1rem; }
     .kisici { width: 8.5rem; padding: 0; }
+    .renk-yeri { display: none; }
     .panel > :global(.sahneler) { min-width: 14.6rem; }
   }
   @media (min-width: 80rem) { .renk-yeri { display: block; } .tel { display: none; } }

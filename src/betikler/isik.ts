@@ -4,7 +4,7 @@ type Bolge = 't' | 'k' | 'p';
 type Durum = { sahne: string; gun: number; perde: number; lamba: number; spot: number; led: number; bolge: Bolge[]; renk: string };
 const sahneler: Record<string, Omit<Durum, 'sahne'>> = {
   sabah: { gun: 1, perde: 0, lamba: 0, spot: 0, led: 0, bolge: ['t', 'k'], renk: '92 204 107' },
-  aksam: { gun: 0, perde: 1, lamba: 1, spot: 0.75, led: 0.42, bolge: ['t', 'k'], renk: '92 204 107' },
+  aksam: { gun: 0, perde: 1, lamba: 1, spot: 0.75, led: 0.42, bolge: ['t'], renk: '92 204 107' },
   film: { gun: 0, perde: 1, lamba: 0.12, spot: 0, led: 1, bolge: ['t', 'k', 'p'], renk: '70 120 255' },
   gece: { gun: 0, perde: 1, lamba: 0, spot: 0, led: 0.2, bolge: ['k'], renk: '255 150 60' },
 };
@@ -106,7 +106,7 @@ document.querySelectorAll<HTMLElement>('[data-isik]').forEach((alan) => {
   const dugme = alan.querySelector<HTMLButtonElement>('[data-telefon-ac]');
   if (telefon && dugme) {
     const ac = (v: boolean) => { telefon.classList.toggle('acik', v); dugme.setAttribute('aria-expanded', String(v)); if (v) indir(); };
-    dugme.addEventListener('click', () => { const v = dugme.getAttribute('aria-expanded') !== 'true'; ac(v); if (v) telefon.focus({ preventScroll: true }); if (v && matchMedia('(max-width: 59.99rem)').matches) alan.scrollIntoView({ block: 'start' }); });
+    dugme.addEventListener('click', () => { const v = dugme.getAttribute('aria-expanded') !== 'true'; ac(v); if (v) setTimeout(() => telefon.focus({ preventScroll: true }), 60); /* önce görünür olmalı */ if (v && matchMedia('(max-width: 59.99rem)').matches) alan.scrollIntoView({ block: 'start' }); });
     telefon.querySelector('[data-telefon-kapat]')!.addEventListener('click', () => { ac(false); dugme.focus(); });
     telefon.addEventListener('keydown', (e) => { if (e.key === 'Escape' && getComputedStyle(dugme).display !== 'none') { ac(false); dugme.focus(); } });
     const saatYaz = () => { telefon.querySelector('time')!.textContent = new Date().toLocaleTimeString(document.documentElement.lang, { hour: '2-digit', minute: '2-digit', hour12: false }); };

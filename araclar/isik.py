@@ -150,7 +150,7 @@ if __name__=='__main__':
     al=lambda m:(np.clip(m*1.2,0,1)**.8)[...,None]
     led=lambda renk,g: (al(koltuk)*g[0]+al(tavan)*g[1]+al(perdel)*g[2])*np.array(renk)
     print('perde kutusu %:',[round(v,3) for v in (PX0/W*100,PY0/H*100,(PX1-PX0)/W*100,(PY1-PY0)/H*100)],'kumaş:',[round((v-PY0)/(PY1-PY0)*100,2) for v in (CY0-13,CY0-2,CY1+1)],[round((v-PX0)/(PX1-PX0)*100,2) for v in (CX0-5,CX1+5)])
-    ak=ok+lk+sk*.75+led((.36,.80,.42),(.29,.42,0)); buyut(ak).save(A+'salon-aksam.jpg',quality=90,subsampling=0)
+    ak=ok+lk+sk*.75+led((.36,.80,.42),(0,.42,0)); buyut(ak).save(A+'salon-aksam.jpg',quality=90,subsampling=0)
     if len(sys.argv)>1:
         fi=ok+lk*.2+led((.30,.52,1),(.9,.9,.9)); gz=o+la*0+led((1,.55,.2),(.0,.0,.0)); sb=np.clip(srgb(ga),0,1)
         S=np.vstack([np.hstack([sb,ak]),np.hstack([fi,gz])]); Image.fromarray((np.clip(S,0,1)*255).astype(np.uint8)).resize((1780,1184)).save(sys.argv[1])

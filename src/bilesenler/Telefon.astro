@@ -21,7 +21,7 @@ const bolgeler = [['t', m.tavan], ['k', m.koltuk], ['p', m.perdeUstu]] as const;
       <div class="satir led">
         <label><span><Simge ad="led" /> {m.led} <b data-yuzde>%42</b></span><input class="ayar renkli" type="range" min="0" max="100" value="42" style="--v:42%" data-ayar="led" /></label>
         <Renkler dil={dil} ad="telefon" />
-        <div class="cipler">{bolgeler.map(([b, ad]) => <button type="button" data-bolge={b} data-ad={`LED, ${ad}`} data-acik={m.acik} data-kapali={m.kapali} aria-pressed={b === 'p' ? 'false' : 'true'}>{ad}</button>)}</div>
+        <div class="cipler">{bolgeler.map(([b, ad]) => <button type="button" data-bolge={b} data-ad={`LED, ${ad}`} data-acik={m.acik} data-kapali={m.kapali} aria-pressed={b === 't' ? 'true' : 'false'}>{ad}</button>)}</div>
       </div>
       <div class="cipler alt"><button type="button" data-spot aria-pressed="true">{m.spot}</button><button type="button" class="akis" data-akis aria-pressed="false">{m.akis}</button></div>
     </div>
@@ -55,7 +55,7 @@ const bolgeler = [['t', m.tavan], ['k', m.koltuk], ['p', m.perdeUstu]] as const;
   .akis[aria-pressed='true'] { background: linear-gradient(90deg, #b7efbd, #b9dcff, #e2c4ff, #ffd0b5) !important; }
   .telefon button:focus-visible, .telefon :global(input:focus-visible) { outline-color: var(--beyaz); box-shadow: none; }
   .telefon button:focus-visible { outline: 3px solid var(--beyaz); outline-offset: 1px; }
-  @media (prefers-reduced-motion: reduce) { .akis { display: none; } .alt { grid-template-columns: 1fr; } }
+  @media (prefers-reduced-motion: reduce) { .telefon { transition: none !important; } .akis { display: none; } .alt { grid-template-columns: 1fr; } }
   /* Bildirim gelince telefon hafifçe titrer */
   .ekran:has(.ada.acik) { animation: titre 420ms ease-out; }
   @keyframes titre { 25% { transform: translateX(-3px); } 50% { transform: translateX(3px); } 75% { transform: translateX(-1.5px); } }
