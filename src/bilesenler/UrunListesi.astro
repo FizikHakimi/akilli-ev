@@ -1,0 +1,43 @@
+---
+// Sekmeli ürün ızgarası. Ana sayfada en çok 4, ürünler sayfasında tüm kartlar görünür.
+import { turler, urunler } from '../icerik/urunler';
+import { metinler } from '../icerik/metinler';
+import { sayfa, type Dil } from '../icerik/yollar';
+import UrunKarti from './UrunKarti.astro';
+import Simge from './Simge.astro';
+interface Props { dil: Dil; enCok?: number; baslikli?: boolean }
+const { dil, enCok = 99, baslikli = true } = Astro.props;
+const b = metinler[dil].urunlerBolumu;
+---
+<section class="bolum urunler" id="urunler" data-suzgec data-en-cok={enCok} aria-labelledby="urun-baslik">
+  <div class="kap">
+    <div class="satir">
+      <h2 id="urun-baslik" class:list={['baslik', !baslikli && 'gizli']}>{b.on} <em>{b.yesil}</em> {b.son}</h2>
+      {baslikli && <a class="tumu" href={sayfa('urunler', dil)}>{b.tumunu} <Simge ad="sag" /></a>}
+    </div>
+    <div class="sekmeler" role="group" aria-label={b.suz}>
+      {turler.map((t, i) => <button type="button" data-sec={t.id} aria-pressed={i === 0 ? 'true' : 'false'}>{t.ad[dil]}</button>)}
+    </div>
+    <div class:list={['izgara', 'kartlar', enCok === 4 && 'dortlu']}>
+      {urunler.map((u, i) => <UrunKarti urun={u} dil={dil} hidden={i >= enCok} />)}
+    </div>
+  </div>
+</section>
+<style>
+  .urunler { padding-top: 0; }
+  .urunler:not(:has(.tumu)) { padding-top: var(--b7); }
+  .satir { display: flex; align-items: baseline; justify-content: space-between; gap: var(--b4); }
+  .tumu { display: inline-flex; align-items: center; gap: var(--b3); min-height: var(--dokunma); text-decoration: none; white-space: nowrap; }
+  .tumu :global(svg) { color: var(--yesil-koyu); transition: transform var(--hizli) var(--egri); }
+  .tumu:hover { color: var(--baslik); }
+  .tumu:hover :global(svg) { transform: translateX(4px); }
+  .sekmeler { display: flex; flex-wrap: wrap; column-gap: var(--b5); margin-block: var(--b1) var(--b4); }
+  .sekmeler button { position: relative; min-width: var(--dokunma); min-height: var(--dokunma); padding: 0; border: 0; background: none; text-align: left; }
+  .sekmeler button::after { content: ''; position: absolute; inset: auto 0 6px; height: 2px; background: var(--yesil); transform: scaleX(0); transform-origin: left; transition: transform var(--hizli) var(--egri); }
+  .sekmeler button:hover { color: var(--baslik); }
+  .sekmeler [aria-pressed='true'] { color: var(--baslik); font-weight: 600; }
+  .sekmeler [aria-pressed='true']::after { transform: scaleX(1); }
+  .kartlar { row-gap: var(--oluk); }
+  @media (min-width: 40rem) { .kartlar > :global(.kart) { grid-column: span 6; } }
+  @media (min-width: 64rem) { .kartlar > :global(.kart) { grid-column: span 4; } .dortlu > :global(.kart) { grid-column: span 3; min-height: 20.5rem; } }
+</style>

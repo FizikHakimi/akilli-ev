@@ -1,0 +1,18 @@
+---
+import { metinler } from '../icerik/metinler';
+import type { Dil } from '../icerik/yollar';
+import Simge from './Simge.astro';
+const { dil, id, ad } = Astro.props as { dil: Dil; id: string; ad: string };
+const u = metinler[dil].urun;
+---
+<button class="liste" type="button" data-liste={id} data-ekle={`${u.ekle}: ${ad}`} data-cikar={`${u.cikar}: ${ad}`} aria-pressed="false">
+  <span class="ekle"><Simge ad="sepet" boy={20} /></span><span class="var"><Simge ad="tamam" boy={20} /></span>
+  <span class="gizli" data-yazi>{`${u.ekle}: ${ad}`}</span>
+</button>
+<style>
+  .liste { display: grid; place-items: center; width: var(--dokunma); height: var(--dokunma); padding: 0; border: 0; border-radius: var(--kose-daire); background: rgb(255 255 255 / 0.82); color: var(--baslik); transition: background var(--hizli), color var(--hizli), transform var(--hizli) var(--egri); }
+  .liste:hover { background: var(--beyaz); color: var(--yesil-koyu); transform: scale(1.08); }
+  .liste[aria-pressed='true'] { background: var(--yesil-koyu); color: var(--beyaz); }
+  .var, [aria-pressed='true'] .ekle { display: none; }
+  .ekle, [aria-pressed='true'] .var { display: grid; }
+</style>

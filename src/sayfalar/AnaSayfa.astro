@@ -1,0 +1,18 @@
+---
+import Sayfa from '../duzen/Sayfa.astro';
+import Kahraman from '../bilesenler/Kahraman.astro';
+import OdalarBolumu from '../bilesenler/OdalarBolumu.astro';
+import UrunListesi from '../bilesenler/UrunListesi.astro';
+import Kapanis from '../bilesenler/Kapanis.astro';
+import { sayfa, type Dil } from '../icerik/yollar';
+import { metinler } from '../icerik/metinler';
+const { dil } = Astro.props as { dil: Dil };
+const T = dil === 'tr';
+const veri = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: metinler[dil].siteAdi, url: new URL(sayfa('anasayfa', dil), Astro.site).href, inLanguage: dil }];
+---
+<Sayfa dil={dil} etkin="anasayfa" veri={veri} baslik={T ? 'Akıllı Ev | Işık, ısı ve güvenlik tek merkezde' : 'Smart Home | Lights, heating and security in one hub'} aciklama={T ? 'Akıllı ampul, priz, kilit ve kamerayla evinizi oda oda akıllı hâle getirin. Ürünleri inceleyin, listenizi yapın, bize yazın.' : 'Make your home smart one room at a time with bulbs, plugs, locks and cameras. Browse the devices, build your list and write to us.'}>
+  <Kahraman dil={dil} />
+  <OdalarBolumu dil={dil} />
+  <UrunListesi dil={dil} enCok={4} />
+  <Kapanis dil={dil} />
+</Sayfa>

@@ -1,0 +1,31 @@
+---
+import { Image } from 'astro:assets';
+import { turAdi, urunAdresi, type Urun } from '../icerik/urunler';
+import type { Dil } from '../icerik/yollar';
+import ListeDugmesi from './ListeDugmesi.astro';
+interface Props { urun: Urun; dil: Dil; seviye?: 'h2' | 'h3'; hidden?: boolean }
+const { urun: u, dil, seviye: Baslik = 'h3', hidden } = Astro.props;
+---
+<article class="kart" data-tur={u.tur} hidden={hidden} data-belir>
+  <div class="ust">
+    <div><p class="tur">{turAdi(u.tur, dil)}</p><Baslik class="ad"><a href={urunAdresi(u, dil)}>{u.ad[dil]}</a></Baslik></div>
+    <ListeDugmesi dil={dil} id={u.id} ad={u.ad[dil]} />
+  </div>
+  <div class="resim"><Image src={u.gorsel} alt={u.alt[dil]} width={Math.min(320, u.gorsel.width)} quality={80} loading="lazy" /></div>
+</article>
+<style>
+  .kart { position: relative; display: flex; flex-direction: column; min-height: 21rem; padding: 1.4rem; background: var(--nane); transition: box-shadow var(--hizli), opacity var(--yavas) var(--egri), transform var(--yavas) var(--egri); }
+  .kart[hidden] { display: none; }
+  .kart:hover { box-shadow: var(--golge); }
+  .ust { display: flex; justify-content: space-between; gap: var(--b3); }
+  .tur { font-size: var(--yazi-kucuk); line-height: 1.4; color: var(--nane-yazi); }
+  .ad { font-size: var(--yazi-3); font-weight: 700; line-height: 1.3; }
+  .ad a { text-decoration: none; }
+  .ad a::after { content: ''; position: absolute; inset: 0; }
+  .ad a:focus-visible { outline: none; box-shadow: none; }
+  .kart:has(.ad a:focus-visible) { outline: 3px solid var(--baslik); outline-offset: 3px; }
+  .ust :global(.liste) { position: relative; z-index: 1; flex: none; margin: -0.35rem -0.35rem 0 0; }
+  .resim { display: grid; flex: 1; place-items: end center; padding-top: var(--b5); }
+  .resim :global(img) { width: auto; max-width: min(100%, 13.5rem); max-height: 12.5rem; object-fit: contain; filter: drop-shadow(0 12px 12px rgb(70 99 73 / 0.3)); transition: transform var(--yavas) var(--egri); }
+  .kart:hover .resim :global(img) { transform: translateY(-6px); }
+</style>

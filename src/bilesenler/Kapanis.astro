@@ -1,0 +1,14 @@
+---
+import { metinler } from '../icerik/metinler';
+import { sayfa, type Dil } from '../icerik/yollar';
+import Buton from './Buton.astro';
+const k = metinler[Astro.props.dil as Dil].kapanis;
+---
+<section class="kap" aria-labelledby="kapanis">
+  <div class="kutu" data-belir><div><h2 class="baslik" id="kapanis">{k.baslik}</h2><p>{k.metin}</p></div><Buton href={sayfa('iletisim', Astro.props.dil)}>{k.buton}</Buton></div>
+</section>
+<style>
+  .kutu { display: grid; gap: var(--b5); justify-items: start; margin-bottom: var(--bolum); padding: var(--b6) var(--b5); background: var(--nane); }
+  p { max-width: 36rem; margin-top: var(--b3); color: var(--baslik); }
+  @media (min-width: 64rem) { .kutu { grid-template-columns: 1fr auto; align-items: center; padding: var(--b8); } }
+</style>
