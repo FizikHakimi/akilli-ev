@@ -1,0 +1,64 @@
+/* Stil rehberi: bütün renk, yazı, boşluk ve köşe değerleri yalnızca burada.
+   Kaynak tasarım: Huma Studio, Free Furniture Responsive Landing Page (CC BY 4.0) */
+:root {
+  /* Tasarımdan alınan renkler */
+  --arduvaz: #465664;
+  --yesil: #4caf50;
+  --nane: #c5e8c7;
+  --baslik: #464646;
+  --beyaz: #ffffff;
+  --ok-zemin: #f1f3f0;
+
+  /* Aynı yeşilin okunabilir tonları (beyaz yazı ve arduvaz zemin için) */
+  --yesil-koyu: #3d9a42;
+  --yesil-basili: #2f7d34;
+  --yesil-acik: #5cc060;
+  --govde: #6b6b6b;
+  --nane-yazi: #456349;
+  --arduvaz-yazi: #e3e8ec;
+  --cizgi: #dfe3e1;
+  --hata: #b3261e;
+  --pasif: #6d7780;
+
+  /* Yazı */
+  --font-baslik: 'Roboto', 'Roboto-yedek', Arial, sans-serif;
+  --font-govde: 'Work Sans Variable', 'WorkSans-yedek', Arial, sans-serif;
+  --yazi-dev: clamp(2.375rem, 1.1rem + 5.2vw, 5rem);
+  --yazi-dev-satir: 1.04;
+  --yazi-sayfa: clamp(2.25rem, 1.4rem + 3.2vw, 3.75rem);
+  --yazi-1: 2.25rem;
+  --yazi-2: 1.375rem;
+  --yazi-3: 1.125rem;
+  --yazi-govde: 1rem;
+  --yazi-kucuk: 0.875rem;
+  --satir: 1.6;
+
+  /* Boşluk: 4 px katları */
+  --b1: 0.25rem;
+  --b2: 0.5rem;
+  --b3: 0.75rem;
+  --b4: 1rem;
+  --b5: 1.5rem;
+  --b6: 2rem;
+  --b7: 3rem;
+  --b8: 4rem;
+  --bolum: clamp(4rem, 2.6rem + 5vw, 7.75rem);
+
+  /* Izgara */
+  --kap: 74rem;
+  --kenar: 1.25rem;
+  --oluk: 1.5rem;
+
+  /* Köşe, gölge, dokunma alanı, hareket */
+  --kose: 0;
+  --kose-daire: 50%;
+  --golge: 0 10px 24px rgb(70 86 100 / 0.14);
+  --dokunma: 2.75rem;
+  --buton-y: 3.75rem;
+  --hizli: 180ms;
+  --yavas: 520ms;
+  --egri: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (min-width: 48rem) { :root { --kenar: 2.5rem; } }
+@media (min-width: 64rem) { :root { --kenar: 4rem; } }
