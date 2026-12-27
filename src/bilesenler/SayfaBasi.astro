@@ -1,12 +1,13 @@
 ---
-// İç sayfa girişi: ana sayfa girişinin alçak hâli (aynı arduvaz blok, aynı başlık düzeni).
+// İç sayfa girişi: ana sayfa girişinin alçak hâli (tam fotoğraf, üstünde aynı arduvaz cam).
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 interface Props { ust: string; yesil: string; son: string; metin: string; gorsel: ImageMetadata; alt: string; konum?: string }
 const { ust, yesil, son, metin, gorsel, alt, konum = '50% 50%' } = Astro.props;
 ---
 <section class="basi" aria-labelledby="ana-baslik">
-  <div class="foto"><Image src={gorsel} alt={alt} style={`object-position:${konum}`} widths={[420, 640, 828, 1180]} sizes="(min-width: 60rem) 65vw, 100vw" quality={62} loading="eager" fetchpriority="high" /></div>
+  <div class="foto"><Image class="derin" src={gorsel} alt={alt} style={`object-position:${konum}`} widths={[420, 640, 828, 1180]} sizes="100vw" quality={64} loading="eager" fetchpriority="high" /></div>
+  <div class="blok cam cam-koyu" data-kir="80"></div>
   <div class="kap"><div class="yazi">
     <p class="ust-yazi">{ust}</p>
     <h1 id="ana-baslik"><em>{yesil}</em> {son}</h1>
@@ -15,19 +16,21 @@ const { ust, yesil, son, metin, gorsel, alt, konum = '50% 50%' } = Astro.props;
   </div></div>
 </section>
 <style>
-  .basi { position: relative; background: var(--arduvaz); }
-  .foto { position: relative; height: 15.5rem; overflow: hidden; background: #6f7d88; }
-  .foto::after { content: ''; position: absolute; inset: 0; background: var(--perde); }
+  .basi { position: relative; display: grid; align-items: end; min-height: 32rem; overflow: clip; background: #26303a; }
+  .foto { position: absolute; inset: 0; overflow: hidden; }
   .foto :global(img) { width: 100%; height: 100%; object-fit: cover; }
-  .yazi { position: relative; padding-block: 2.5rem 3rem; }
+  .basi { --alt: 0.75rem; }
+  .blok { position: absolute; inset: auto 0.75rem 0.75rem; height: calc(100% - 17.5rem); }
+  .kap { position: relative; }
+  .yazi { padding: 17.5rem 0.6rem 2.75rem; padding-top: 19.4rem; }
   .ust-yazi { display: flex; align-items: center; gap: var(--b4); font-size: var(--yazi-3); font-weight: 600; letter-spacing: 0.06em; color: var(--beyaz); }
   .ust-yazi::after { content: ''; width: 5.75rem; height: 2px; background: var(--arduvaz-yazi); }
   h1 { margin-top: var(--b2); font: 700 var(--yazi-sayfa) / 1.08 var(--font-baslik); color: var(--beyaz); }
   h1 em { font-style: normal; color: var(--yesil-acik); }
   .metin { max-width: 27rem; margin-top: var(--b4); color: var(--arduvaz-yazi); }
   @media (min-width: 60rem) {
-    .basi { min-height: 30rem; }
-    .foto { position: absolute; inset: 0 0 0 48%; height: auto; }
-    .yazi { width: 46%; padding-block: 11.5rem 4rem; }
+    .basi { min-height: 38rem; align-items: center; }
+    .blok { inset: 1rem auto 1rem 1rem; width: calc(48% - 1rem); height: auto; border-radius: 2.75rem; }
+    .yazi { width: 40%; padding: 8rem 0 3rem; }
   }
 </style>

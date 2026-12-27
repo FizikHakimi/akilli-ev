@@ -1,65 +1,98 @@
 ---
-// Deneme alanı: sahne seçilince fotoğrafın ışığı ve cihaz listesi birlikte değişir.
-import { Image } from 'astro:assets';
-import oda from '../assets/salon-mavi.jpg';
+// Deneme alanı: aynı ışık kumandası, yanında bütün evin durumu ve çevrilebilen ısı düğmesi.
+import Isikli from './Isikli.astro';
+import IsikPaneli from './IsikPaneli.astro';
 import { metinler } from '../icerik/metinler';
 import type { Dil } from '../icerik/yollar';
 const { dil } = Astro.props as { dil: Dil };
 const m = metinler[dil].odalarSayfasi;
 const T = dil === 'tr';
-const sahneler = [
-  { id: 'sabah', ad: T ? 'Sabah' : 'Morning', d: T ? ['%80, beyaz', 'Açık', '21,5°', 'Kilitli', 'Kapalı'] : ['80%, white', 'Open', '21.5°', 'Locked', 'Off'] },
-  { id: 'film', ad: 'Film', d: T ? ['%15, sarı', 'Kapalı', '22°', 'Kilitli', 'Kapalı'] : ['15%, warm', 'Closed', '22°', 'Locked', 'Off'] },
-  { id: 'gece', ad: T ? 'İyi geceler' : 'Good night', d: T ? ['Kapalı', 'Kapalı', '19°', 'Kilitli', 'Kapalı'] : ['Off', 'Closed', '19°', 'Locked', 'Off'] },
-  { id: 'disari', ad: T ? 'Evden çıkış' : 'Leaving home', d: T ? ['Kapalı', 'Açık', '17°', 'Kilitlendi', 'Kayıtta'] : ['Off', 'Open', '17°', 'Just locked', 'Recording'] },
-];
-const adlar = [m.isik, m.perde, m.isi, m.kapi, m.kamera];
+const durumlar = {
+  sabah: T ? ['Kapalı', 'Açık', 'Kilitli', 'Kapalı'] : ['Off', 'Open', 'Locked', 'Off'],
+  aksam: T ? ['Sıcak beyaz', 'Kapalı', 'Kilitli', 'Kapalı'] : ['Warm white', 'Closed', 'Locked', 'Off'],
+  film: T ? ['Kısık, renkli', 'Kapalı', 'Kilitli', 'Kapalı'] : ['Dim, coloured', 'Closed', 'Locked', 'Off'],
+  gece: T ? ['Gece ışığı', 'Kapalı', 'Kilitlendi', 'Dış kapı açık'] : ['Night light', 'Closed', 'Just locked', 'Front door on'],
+};
+const isi = { sabah: 21, aksam: 22, film: 22.5, gece: 18.5 };
+const adlar = [m.isik, m.perde, m.kapi, m.kamera];
+const R = 84, tur = 2 * Math.PI * R;
 ---
-<section class="bolum sahne" id="sahne" data-sahne="sabah" aria-labelledby="sahne-baslik">
-  <div class="kap izgara">
-    <div class="oda" data-belir>
-      <Image src={oda} alt={T ? 'Seçilen sahneye göre aydınlanan salon' : 'Living room lit by the chosen scene'} widths={[360, 640, 900, 1180]} sizes="(min-width: 60rem) 680px, 100vw" quality={66} loading="lazy" />
-      <span class="gece"></span><span class="lamba"></span>
-    </div>
-    <div class="panel">
+<section class="sahne" id="sahne" data-isik data-durumlar={JSON.stringify(durumlar)} data-isi={JSON.stringify(isi)} aria-labelledby="sahne-baslik">
+  <Isikli alt={T ? 'Seçilen sahneye göre aydınlanan salon' : 'Living room lit by the chosen scene'} sizes="(min-width: 60rem) 100vw, 1100px" />
+  <div class="kap ic">
+    <div class="bilgi cam cam-koyu" data-kir="70">
       <h2 class="baslik" id="sahne-baslik">{m.sahneBaslik.on} <em>{m.sahneBaslik.yesil}</em> {m.sahneBaslik.son}</h2>
       <p class="alt-baslik">{m.sahneAlt}</p>
-      <fieldset><legend class="gizli">{m.sahneSec}</legend>
-        {sahneler.map((s, i) => <label><input type="radio" name="sahne" value={s.id} checked={i === 0} data-degerler={JSON.stringify(s.d)} /><span>{s.ad}</span></label>)}
-      </fieldset>
-      <dl aria-live="polite">{adlar.map((a, i) => <div><dt>{a}</dt><dd>{sahneler[0].d[i]}</dd></div>)}</dl>
+      <div class="dugme">
+        <svg viewBox="0 0 200 200" aria-hidden="true">
+          <defs><linearGradient id="isi-renk" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#6fb7ff" /><stop offset=".5" stop-color="#72d477" /><stop offset="1" stop-color="#ffb05c" /></linearGradient></defs>
+          <g transform="rotate(135 100 100)" fill="none" stroke-width="12" stroke-linecap="round"><circle cx="100" cy="100" r={R} stroke="rgb(255 255 255 / .18)" stroke-dasharray={`${tur * 0.75} ${tur}`} /><circle class="yay" cx="100" cy="100" r={R} stroke="url(#isi-renk)" stroke-dasharray={`${tur * 0.75 * 0.5} ${tur}`} data-uzun={tur * 0.75} /></g>
+          <g class="topuz"><circle cx="100" cy="16" r="11" fill="#fff" /></g>
+        </svg>
+        <p class="deger"><strong>22</strong><span>°C</span></p>
+        <input type="range" min="15" max="29" step="0.5" value="22" aria-label={m.isi} aria-valuetext="22 °C" />
+      </div>
+      <dl aria-live="polite">{adlar.map((a, i) => <div><dt>{a}</dt><dd>{durumlar.aksam[i]}</dd></div>)}</dl>
     </div>
+    <div class="panel-yeri"><IsikPaneli dil={dil} /></div>
   </div>
 </section>
 <style>
-  .sahne { background: var(--ok-zemin); }
-  .izgara { row-gap: var(--b6); align-items: center; }
-  .oda { position: relative; overflow: hidden; }
-  .oda :global(img) { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; transition: filter 700ms var(--egri); }
-  .gece, .lamba { position: absolute; inset: 0; opacity: 0; transition: opacity 700ms var(--egri); pointer-events: none; }
-  .gece { background: rgb(18 26 40); mix-blend-mode: multiply; }
-  .lamba { background: radial-gradient(circle at 90.5% 43%, rgb(255 214 140 / 0.95), rgb(255 190 100 / 0.38) 16%, transparent 38%); mix-blend-mode: screen; }
-  [data-sahne='film'] .gece { opacity: 0.78; }
-  [data-sahne='film'] .lamba { opacity: 1; }
-  [data-sahne='gece'] .gece { opacity: 0.9; }
-  [data-sahne='disari'] :global(img) { filter: brightness(0.8) saturate(0.7); }
-  fieldset { display: grid; grid-template-columns: 1fr 1fr; gap: var(--b3); margin-top: var(--b5); }
-  label { position: relative; display: block; }
-  input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
-  label span { display: flex; align-items: center; justify-content: center; min-height: 3.25rem; padding: var(--b2); border: 2px solid var(--yesil-koyu); background: var(--beyaz); font-weight: 600; color: var(--baslik); text-align: center; transition: background var(--hizli), color var(--hizli); }
-  label:hover span { background: var(--nane); }
-  input:checked + span { background: var(--yesil-basili); border-color: var(--yesil-basili); color: var(--beyaz); }
-  input:focus-visible + span { outline: 3px solid var(--baslik); outline-offset: 3px; }
-  dl { margin-top: var(--b5); }
-  dl div { display: flex; justify-content: space-between; gap: var(--b4); padding-block: var(--b3); border-bottom: 1px solid var(--cizgi); }
-  dd { font-weight: 600; color: var(--baslik); font-variant-numeric: tabular-nums; }
-  @media (min-width: 60rem) { .oda { grid-column: 1 / 8; } .panel { grid-column: 8 / -1; padding-left: var(--b5); } }
+  .sahne { position: relative; margin-inline: 0.5rem; overflow: clip; border-radius: calc(var(--kose-panel) + 0.5rem); background: radial-gradient(70% 24rem at 100% 62%, #8a5a34, transparent), radial-gradient(70% 26rem at 0% 70%, #1d5f7c, transparent), #26303a; scroll-margin-top: 1rem; }
+  .sahne > :global(.isikli) { position: absolute; inset: 0 0 auto; height: 30rem; --ox: 100%; -webkit-mask: linear-gradient(#000 80%, transparent); mask: linear-gradient(#000 80%, transparent); }
+  .ic { position: relative; display: grid; gap: var(--b3); padding: 0.75rem; }
+  .bilgi { order: 2; padding: 1.6rem 1.4rem; }
+  .panel-yeri { order: 1; margin-top: 19rem; }
+  h2 { color: var(--beyaz); }
+  h2 em { color: var(--yesil-acik); }
+  .dugme { position: relative; width: 13.5rem; margin: var(--b5) auto var(--b3); aspect-ratio: 1; touch-action: none; cursor: grab; }
+  .dugme:active { cursor: grabbing; }
+  svg { display: block; width: 100%; height: 100%; }
+  .topuz { transform-origin: 100px 100px; transform: rotate(var(--aci, 0deg)); filter: drop-shadow(0 2px 5px rgb(0 0 0 / 0.45)); }
+  .yay, .topuz { transition: stroke-dasharray 500ms var(--egri), transform 500ms var(--egri); }
+  .dugme.cek .yay, .dugme.cek .topuz { transition: none; }
+  .deger { position: absolute; inset: 22%; display: flex; align-items: center; justify-content: center; border-radius: 50%; color: var(--beyaz); background: rgb(255 255 255 / 0.09); box-shadow: inset 0 1px 1px rgb(255 255 255 / 0.55), inset 0 -10px 18px -12px rgb(255 255 255 / 0.6), 0 10px 24px rgb(0 0 0 / 0.25); pointer-events: none; }
+  .deger strong { font: 700 2.5rem / 1 var(--font-baslik); font-variant-numeric: tabular-nums; }
+  .deger span { margin: 0 0 0.9rem 2px; font-weight: 600; }
+  .dugme input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; pointer-events: none; }
+  .dugme:has(input:focus-visible) { outline: 3px solid var(--beyaz); outline-offset: 4px; border-radius: 50%; }
+  dl div { display: flex; justify-content: space-between; gap: var(--b4); padding-block: 0.6rem; border-top: 1px solid rgb(255 255 255 / 0.2); }
+  dd { font-weight: 600; color: var(--beyaz); text-align: right; }
+  @media (min-width: 60rem) {
+    .sahne { margin-inline: 1rem; min-height: 46rem; }
+    .sahne > :global(.isikli) { inset: 0; height: auto; -webkit-mask: none; mask: none; --ox: 50%; --oy: 46%; }
+    .ic { --k: calc(var(--kenar) - 1rem); max-width: calc(var(--kap) + 2 * var(--k)); min-height: 46rem; padding: 2rem var(--k); gap: 0; }
+    .bilgi { order: 0; width: 24rem; align-self: center; padding: 2.4rem; }
+    .panel-yeri { position: absolute; right: var(--k); bottom: 2rem; margin: 0; }
+  }
 </style>
 <script>
   const s = document.getElementById('sahne')!;
-  const degerler = s.querySelectorAll('dd');
-  s.querySelectorAll<HTMLInputElement>('input').forEach((i) => i.addEventListener('change', () => {
-    s.dataset.sahne = i.value;
-    (JSON.parse(i.dataset.degerler!) as string[]).forEach((d, n) => (degerler[n].textContent = d));
-  }));
+  const durumlar = JSON.parse(s.dataset.durumlar!) as Record<string, string[]>;
+  const isilar = JSON.parse(s.dataset.isi!) as Record<string, number>;
+  const kutu = s.querySelector<HTMLElement>('.dugme')!, girdi = kutu.querySelector('input')!, yay = kutu.querySelector<SVGCircleElement>('.yay')!, deger = kutu.querySelector('strong')!;
+  const uzun = Number(yay.dataset.uzun), enAz = Number(girdi.min), enCok = Number(girdi.max);
+  const ayri = document.documentElement.lang === 'tr' ? ',' : '.';
+  const ciz = () => {
+    const v = Number(girdi.value), o = (v - enAz) / (enCok - enAz);
+    yay.setAttribute('stroke-dasharray', `${Math.max(uzun * o, 0.1)} 999`);
+    kutu.style.setProperty('--aci', `${-135 + 270 * o}deg`);
+    deger.textContent = String(v).replace('.', ayri); girdi.setAttribute('aria-valuetext', `${deger.textContent} °C`);
+  };
+  girdi.addEventListener('input', ciz); ciz();
+  // Parmakla ya da fareyle halkanın çevresinde çevirme
+  const cevir = (e: PointerEvent) => {
+    const r = kutu.getBoundingClientRect();
+    let a = (Math.atan2(e.clientX - r.left - r.width / 2, -(e.clientY - r.top - r.height / 2)) * 180) / Math.PI;
+    a = Math.min(Math.max(a, -135), 135);
+    girdi.value = String(enAz + ((a + 135) / 270) * (enCok - enAz)); ciz();
+  };
+  kutu.addEventListener('pointerdown', (e) => { kutu.setPointerCapture(e.pointerId); kutu.classList.add('cek'); cevir(e); });
+  kutu.addEventListener('pointermove', (e) => { if (kutu.classList.contains('cek')) cevir(e); });
+  ['pointerup', 'pointercancel'].forEach((o) => kutu.addEventListener(o, () => kutu.classList.remove('cek')));
+  s.addEventListener('sahne', (e) => {
+    const ad = (e as CustomEvent<string>).detail;
+    s.querySelectorAll('dd').forEach((d, i) => (d.textContent = durumlar[ad][i]));
+    girdi.value = String(isilar[ad]); ciz();
+  });
 </script>

@@ -1,14 +1,27 @@
 ---
+import { Image } from 'astro:assets';
+import foto from '../assets/yatak-odasi.jpg';
 import { metinler } from '../icerik/metinler';
 import { sayfa, type Dil } from '../icerik/yollar';
 import Buton from './Buton.astro';
 const k = metinler[Astro.props.dil as Dil].kapanis;
 ---
-<section class="kap" aria-labelledby="kapanis">
-  <div class="kutu" data-belir><div><h2 class="baslik" id="kapanis">{k.baslik}</h2><p>{k.metin}</p></div><Buton href={sayfa('iletisim', Astro.props.dil)}>{k.buton}</Buton></div>
+<section class="kapanis" aria-labelledby="kapanis">
+  <div class="foto"><Image class="derin" src={foto} alt="" widths={[420, 828, 1181]} sizes="100vw" quality={56} loading="lazy" /></div>
+  <div class="kap"><div class="kutu cam cam-koyu isilti" data-kir="70" data-belir><h2 class="baslik" id="kapanis">{k.baslik}</h2><p>{k.metin}</p><Buton href={sayfa('iletisim', Astro.props.dil)}>{k.buton}</Buton></div></div>
 </section>
 <style>
-  .kutu { display: grid; gap: var(--b5); justify-items: start; margin-bottom: var(--bolum); padding: var(--b6) var(--b5); background: var(--nane); }
-  p { max-width: 36rem; margin-top: var(--b3); color: var(--baslik); }
-  @media (min-width: 60rem) { .kutu { grid-template-columns: 1fr auto; align-items: center; padding: var(--b8); } }
+  .kapanis { position: relative; display: grid; align-items: end; min-height: 36rem; margin: var(--bolum) 0.5rem 0.5rem; border-radius: calc(var(--kose-panel) + 0.5rem); }
+  .foto { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; background: #3a3f45; }
+  .foto :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 30% 50%; }
+  .kap { padding: 0.75rem; }
+  .kutu { display: grid; gap: var(--b4); justify-items: start; padding: 2.1rem 1.6rem 1.8rem; }
+  h2 { color: var(--beyaz); }
+  p { max-width: 32rem; margin-bottom: var(--b2); }
+  @media (min-width: 60rem) {
+    .kapanis { min-height: 42rem; margin-inline: 1rem; margin-bottom: 1rem; align-items: center; }
+    .foto :global(img) { object-position: 50% 42%; }
+    .kap { --k: calc(var(--kenar) - 1rem); max-width: calc(var(--kap) + 2 * var(--k)); padding-inline: var(--k); }
+    .kutu { width: 31rem; margin-left: auto; padding: 3rem; }
+  }
 </style>
