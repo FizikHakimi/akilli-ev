@@ -15,7 +15,7 @@ const tr = {
     buton: 'Ürünleri Gör',
   },
   odalarBolumu: { on: 'Her', yesil: 'Oda', son: 'Hazır', alt: 'Akıllı ev düzenini oda oda kuruyoruz' },
-  urunlerBolumu: { yesil: 'Akıllı', on: '', son: 'Ürünler', tumunu: 'Tümünü Gör', suz: 'Ürünleri süz' },
+  urunlerBolumu: { yesil: 'Akıllı', on: '', son: 'Ürünler', tumunu: 'Tümünü Gör', suz: 'Ürünleri süz', liste: 'Ürün listesi' },
   kapanis: { baslik: 'Hangi odadan başlamak istersiniz?', metin: 'Evinizi birkaç cümleyle anlatın, size uygun cihaz listesini birlikte çıkaralım.', buton: 'Bize Yazın' },
   odalarSayfasi: {
     ust: 'Oda oda', yesil: 'Yaşayan', son: 'Odalar', metin: 'Her odanın ihtiyacı ayrı. Önce ne istediğinize bakıyoruz, sonra cihaz seçiyoruz.',
@@ -54,7 +54,7 @@ const en: Metin = {
     buton: 'See Our Products',
   },
   odalarBolumu: { on: 'All', yesil: 'About', son: 'Rooms', alt: 'We set up a smart home one room at a time' },
-  urunlerBolumu: { yesil: 'Our', on: '', son: 'Products', tumunu: 'See All', suz: 'Filter products' },
+  urunlerBolumu: { yesil: 'Our', on: '', son: 'Products', tumunu: 'See All', suz: 'Filter products', liste: 'Product list' },
   kapanis: { baslik: 'Which room should we start with?', metin: 'Tell us about your home in a few sentences and we will work out the right list of devices together.', buton: 'Write to Us' },
   odalarSayfasi: {
     ust: 'Room by room', yesil: 'Living', son: 'Rooms', metin: 'Every room needs something different. We look at what you want first, then choose the devices.',

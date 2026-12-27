@@ -12,7 +12,7 @@ const b = metinler[dil].urunlerBolumu;
 <section class="bolum urunler" id="urunler" data-suzgec data-en-cok={enCok} aria-labelledby="urun-baslik">
   <div class="kap">
     <div class="satir">
-      <h2 id="urun-baslik" class:list={['baslik', !baslikli && 'gizli']}>{b.on} <em>{b.yesil}</em> {b.son}</h2>
+      <h2 id="urun-baslik" class:list={['baslik', !baslikli && 'gizli']}>{baslikli ? <>{b.on} <em>{b.yesil}</em> {b.son}</> : b.liste}</h2>
       {baslikli && <a class="tumu" href={sayfa('urunler', dil)}>{b.tumunu} <Simge ad="sag" /></a>}
     </div>
     <div class="sekmeler" role="group" aria-label={b.suz}>

@@ -77,10 +77,4 @@ const simdi = (ad: SayfaAdi) => (etkin === ad ? 'page' : undefined);
     if (e.key === 'Escape' && menu.classList.contains('acik')) { ayarla(false); dugme.focus(); }
   });
   genis.addEventListener('change', () => ayarla(false));
-  // Dil değişince sayfadaki yer (#bölüm) korunur
-  document.querySelector<HTMLAnchorElement>('[data-dil]')!.addEventListener('click', (e) => {
-    const a = e.currentTarget as HTMLAnchorElement;
-    a.hash = location.hash;
-    try { sessionStorage.setItem('kaydir', String(scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight))); } catch {}
-  });
 </script>

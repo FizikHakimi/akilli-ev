@@ -51,6 +51,7 @@ button { cursor: pointer; }
 .alt-baslik { margin-top: var(--b2); }
 .gizli { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .atla { position: fixed; z-index: 100; inset: var(--b2) auto auto var(--b2); padding: var(--b3) var(--b5); background: var(--beyaz); color: var(--baslik); transform: translateY(-200%); }
+.atla:not(:focus) { clip-path: inset(50%); }
 .atla:focus { transform: none; }
 
 /* Kaydırınca beliren bloklar: yalnızca JS açıkken ve hareket tercihi izin verirken */

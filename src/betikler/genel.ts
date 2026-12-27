@@ -6,14 +6,7 @@ if ('IntersectionObserver' in window) {
   bloklar.forEach((b) => izle.observe(b));
 } else bloklar.forEach(goster);
 
-// 2) Dil değiştirince aynı yerde kal
-try {
-  const oran = sessionStorage.getItem('kaydir');
-  if (oran && !location.hash) scrollTo({ top: Number(oran) * (document.documentElement.scrollHeight - innerHeight), behavior: 'instant' });
-  sessionStorage.removeItem('kaydir');
-} catch {}
-
-// 3) Fotoğraf kaydırıcı: hem ana görselde hem odalar bölümünde aynı kod çalışır
+// 2) Fotoğraf kaydırıcı: hem ana görselde hem odalar bölümünde aynı kod çalışır
 document.querySelectorAll<HTMLElement>('[data-kaydirici]').forEach((k) => {
   const kareler = [...k.querySelectorAll<HTMLElement>('[data-kare]')];
   const durum = k.querySelector<HTMLElement>('[data-durum]');
@@ -29,7 +22,7 @@ document.querySelectorAll<HTMLElement>('[data-kaydirici]').forEach((k) => {
   k.addEventListener('touchend', (e) => { const f = e.changedTouches[0].clientX - bas; if (Math.abs(f) > 48) git(sira + (f < 0 ? 1 : -1)); }, { passive: true });
 });
 
-// 4) Ürün listem: seçimler yalnızca bu tarayıcıda durur, iletişim formunda görünür
+// 3) Ürün listem: seçimler yalnızca bu tarayıcıda durur, iletişim formunda görünür
 const oku = (): string[] => { try { return JSON.parse(localStorage.getItem('listem') ?? '[]'); } catch { return []; } };
 const yazListe = (l: string[]) => { try { localStorage.setItem('listem', JSON.stringify(l)); } catch {} };
 const listeDugmeleri = document.querySelectorAll<HTMLButtonElement>('[data-liste]');
@@ -48,7 +41,7 @@ listeDugmeleri.forEach((b) => b.addEventListener('click', () => {
 }));
 tazele();
 
-// 5) Ürün süzgeci
+// 4) Ürün süzgeci
 document.querySelectorAll<HTMLElement>('[data-suzgec]').forEach((s) => {
   const en = Number(s.dataset.enCok ?? 99);
   const kartlar = [...s.querySelectorAll<HTMLElement>('[data-tur]')];
