@@ -10,7 +10,14 @@ def poly(p,s=6): m=np.zeros((H,W),np.float32); cv2.fillPoly(m,[np.array(p,np.int
 # 1) Güneş lekelerini söndür: yerel ortancaya indir
 L=lin.mean(2); med=cv2.medianBlur((np.clip(L,0,1)*255).astype(np.uint8),91).astype(np.float32)/255
 gunes=np.clip(poly([(360,590),(470,500),(520,505),(520,540),(440,625),(400,625)],10)+poly([(585,480),(735,480),(745,535),(585,535)],8),0,1)
-oran=np.clip((med+.01)/(L+.01),0,1); k=1-gunes*(1-oran); R=lin*k[...,None]
+leke=((gunes>.3)&(L>med*1.18+.004)).astype(np.uint8); leke=cv2.dilate(leke,np.ones((7,7),np.uint8))
+# koltukta yalnız mavi, yerde yalnız parke pikselleriyle doldur
+mavi=(im[...,2]>im[...,0]*1.5)&(L>.02)&(L<.16); ust=X>535
+gecer=((np.where(ust,mavi,(im[...,0]>im[...,2])&(L>.12)))&(leke==0)).astype(np.float32)
+top_=np.dstack([yum(im[...,c]*gecer,13) for c in range(3)]); dolu=top_/np.maximum(yum(gecer,13),1e-3)[...,None]
+kirik=im/np.maximum(np.dstack([yum(im[...,c],5) for c in range(3)]),.02); dolu=dolu*np.clip(kirik,.9,1.1)
+ya=yum(leke.astype(np.float32),1.6)[...,None]; im2=im*(1-ya)+dolu*ya
+R=np.where(im2<=.04045,im2/12.92,((im2+.055)/1.055)**2.4)
 # pencere: gece karanlık
 pen=np.clip(poly([(566,215),(735,205),(735,420),(566,415)],5),0,1)
 tav=poly([(220,0),(1187,0),(1187,45),(965,125),(740,140),(650,175)],8)
@@ -54,7 +61,7 @@ if __name__=='__main__':
         i.save(A+n+'.jpg',quality=q,subsampling=0)
     kay(o,'gece'); kay(l,'gece-lamba'); kay(s,'gece-spot'); kay(im,'salon-mavi')
     al=(np.clip(ser*1.25,0,1)**.8*255).astype(np.uint8); Image.fromarray(np.dstack([al*0+255]*3+[al])).resize((1000,round(1000*H/W))).save(A+'gece-serit.webp',quality=70,alpha_quality=80)
-    ak=o+l+s*.75+(al/255.)[...,None]*np.array((.36,.80,.42))*.35
+    ak=o+l+s*.75+(al/255.)[...,None]*np.array((.36,.80,.42))*.26
     kay(ak,'salon-aksam')
     def bul(n,c,r,ac): 
         i=Image.open(A+n+'.jpg').convert('RGB'); i.thumbnail((640,640)); i=i.filter(ImageFilter.GaussianBlur(r)); a=np.asarray(i).astype(float); a=a*(1-ac)+255*ac if ac>0 else a*(1+ac); Image.fromarray(a.clip(0,255).astype(np.uint8)).save(A+c+'.jpg',quality=88)

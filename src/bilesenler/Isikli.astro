@@ -1,0 +1,41 @@
+---
+// Işığı gerçekten değişen salon. İlk açılışta tek fotoğraf (akşam) iner; gece, lambader,
+// spot, renkli şerit ve gündüz katmanları sayfa açıldıktan sonra gelir ve üst üste toplanır.
+import { Image, getImage } from 'astro:assets';
+import aksam from '../assets/salon-aksam.jpg';
+import gece from '../assets/gece.jpg';
+import lamba from '../assets/gece-lamba.jpg';
+import spot from '../assets/gece-spot.jpg';
+import serit from '../assets/gece-serit.webp';
+import gunduz from '../assets/salon-mavi.jpg';
+interface Props { alt: string; sizes: string; ilk?: boolean }
+const { alt, sizes, ilk = false } = Astro.props;
+const w = [640, 900, 1200, 1600];
+const katman = async (src: ImageMetadata, quality: number) => { const g = await getImage({ src, widths: w, sizes, quality, format: 'webp' }); return { src: g.src, set: g.srcSet.attribute }; };
+const k = { gece: await katman(gece, 66), lamba: await katman(lamba, 66), spot: await katman(spot, 62), gunduz: await katman(gunduz, 64) };
+const bos = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
+const maske = (await getImage({ src: serit, width: 1000, format: 'webp', quality: 60 })).src;
+---
+<div class="isikli" data-katman data-maske={maske}>
+  <Image class="taban" src={aksam} alt={alt} widths={w} sizes={sizes} quality={64} loading={ilk ? 'eager' : 'lazy'} fetchpriority={ilk ? 'high' : 'auto'} />
+  <div class="katmanlar" aria-hidden="true">
+    <img src={bos} alt="" class="gece" data-src={k.gece.src} data-set={k.gece.set} sizes={sizes} width="1600" height="1064" />
+    <img src={bos} alt="" class="lamba" data-src={k.lamba.src} data-set={k.lamba.set} sizes={sizes} width="1600" height="1064" />
+    <img src={bos} alt="" class="spot" data-src={k.spot.src} data-set={k.spot.set} sizes={sizes} width="1600" height="1064" />
+    <span class="serit"></span>
+    <img src={bos} alt="" class="gunduz" data-src={k.gunduz.src} data-set={k.gunduz.set} sizes={sizes} width="1600" height="1064" />
+  </div>
+</div>
+<style>
+  .isikli { --lamba: 1; --spot: 0.75; --serit: 0.26; --gun: 0; --renk: rgb(92 204 107); position: relative; overflow: hidden; background: #26303a; }
+  .isikli :global(img), .serit { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: var(--ox, 50%) var(--oy, 50%); }
+  .katmanlar { position: absolute; inset: 0; isolation: isolate; opacity: 0; transition: opacity 500ms; }
+  .isikli.canli .katmanlar { opacity: 1; }
+  .katmanlar > * { transition: opacity 900ms var(--egri); }
+  .isikli.surukle .katmanlar > * { transition-duration: 80ms; }
+  .lamba, .spot, .serit { mix-blend-mode: screen; mix-blend-mode: plus-lighter; }
+  .lamba { opacity: var(--lamba); }
+  .spot { opacity: var(--spot); }
+  .serit { opacity: var(--serit); background: var(--renk); transition: opacity 900ms var(--egri), background-color 900ms var(--egri) !important; -webkit-mask: var(--maske) var(--ox, 50%) var(--oy, 50%) / cover no-repeat; mask: var(--maske) var(--ox, 50%) var(--oy, 50%) / cover no-repeat; }
+  .gunduz { opacity: var(--gun); }
+</style>

@@ -6,6 +6,7 @@ const tr = {
   siteAdi: 'Akıllı Ev',
   atla: 'İçeriğe geç',
   menu: { ac: 'Menüyü aç', kapat: 'Menüyü kapat', ad: 'Ana menü', anasayfa: 'Ana Sayfa', odalar: 'Odalar', urunler: 'Ürünler', iletisim: 'İletişim', dil: 'EN', dilUzun: 'Switch to English' },
+  isik: { ad: 'Salonun ışığı', sahne: 'Sahne', onceki: 'Önceki sahne', sonraki: 'Sonraki sahne', lamba: 'Lamba', renk: 'Şerit rengi', sabah: 'Sabah', aksam: 'Akşam', film: 'Film', gece: 'Gece', yesil: 'Yeşil', kehribar: 'Kehribar', mavi: 'Mavi', pembe: 'Pembe' },
   onceki: 'Önceki fotoğraf', sonraki: 'Sonraki fotoğraf',
   oncekiOda: 'Önceki oda', sonrakiOda: 'Sonraki oda',
   devam: 'Devamı',
@@ -21,7 +22,7 @@ const tr = {
     ust: 'Oda oda', yesil: 'Yaşayan', son: 'Odalar', metin: 'Her odanın ihtiyacı ayrı. Önce ne istediğinize bakıyoruz, sonra cihaz seçiyoruz.',
     cihazlar: 'Bu odadaki cihazlar',
     sahneBaslik: { on: 'Bir', yesil: 'Sahne', son: 'Seçin' }, sahneAlt: 'Tek dokunuşla ev nasıl değişiyor, buradan deneyin.', sahneSec: 'Sahne',
-    isik: 'Işık', perde: 'Perde', isi: 'Isı', kapi: 'Kapı', kamera: 'Kamera',
+    incele: 'İncele', isik: 'Işık', perde: 'Perde', isi: 'Isı', kapi: 'Kapı', kamera: 'Kamera',
   },
   urunlerSayfasi: { ust: 'Evinize göre', yesil: 'Akıllı', son: 'Ürünler', metin: 'Altı temel cihaz. Hepsi aynı merkeze bağlanır, istediğiniz sırayla eklenir.' },
   urun: { ekle: 'Listeme ekle', cikar: 'Listemden çıkar', geri: 'Tüm ürünler', ozellik: 'Özellikler', kurulum: 'Kurulum', sor: 'Bu Ürünü Sorun', benzer: 'Birlikte iyi çalışır', oda: 'Uygun odalar' },
@@ -34,7 +35,7 @@ const tr = {
     hata: { ozet: 'Formda düzeltilecek alanlar var.', ad: 'Adınızı ve soyadınızı yazın.', eposta: 'Geçerli bir e-posta yazın, örneğin ad@ornek.com.', konu: 'Bir konu seçin.', mesaj: 'En az 10 karakterlik bir mesaj yazın.', onay: 'Devam etmek için bu kutuyu işaretleyin.' },
     tamam: 'Form eksiksiz, teşekkürler.', tamamMetin: 'Bu bir ders projesi olduğu için form bir sunucuya mesaj iletmez. Mesajınız gerçekten ulaşsın isterseniz e-posta olarak gönderebilirsiniz.', epostaGonder: 'E-posta Olarak Gönder', yeni: 'Yeni mesaj yaz',
   },
-  yok: { ust: 'Hata 404', yesil: 'Işıklar', son: 'Kapalı', metin: 'Aradığınız sayfa burada değil. Adres değişmiş ya da yanlış yazılmış olabilir.', buton: 'Ana Sayfaya Dön' },
+  yok: { ust: 'Hata 404', yesil: 'Işıklar', son: 'Kapalı', metin: 'Aradığınız sayfa burada değil. Adres değişmiş ya da yanlış yazılmış olabilir. Feneri gezdirin ya da ışığı açın.', buton: 'Ana Sayfaya Dön' },
   altbilgi: { tanim: 'Işık, ısı ve güvenliği tek merkezde toplayan akıllı ev tanıtım sitesi.', sayfalar: 'Sayfalar', iletisim: 'İletişim', not: 'Web Tasarımının Temelleri dersi final projesi. Ürünler ve hizmetler örnektir.', tasarim: 'Arayüz tasarımı', uyarlama: 'akıllı ev konusuna uyarlandı', foto: 'Fotoğraflar' },
 };
 
@@ -45,6 +46,7 @@ const en: Metin = {
   siteAdi: 'Smart Home',
   atla: 'Skip to content',
   menu: { ac: 'Open menu', kapat: 'Close menu', ad: 'Main menu', anasayfa: 'Home', odalar: 'Rooms', urunler: 'Products', iletisim: 'Contact Us', dil: 'TR', dilUzun: 'Türkçeye geç' },
+  isik: { ad: 'Living room lights', sahne: 'Scene', onceki: 'Previous scene', sonraki: 'Next scene', lamba: 'Lamp', renk: 'Strip colour', sabah: 'Morning', aksam: 'Evening', film: 'Film', gece: 'Night', yesil: 'Green', kehribar: 'Amber', mavi: 'Blue', pembe: 'Pink' },
   onceki: 'Previous photo', sonraki: 'Next photo',
   oncekiOda: 'Previous room', sonrakiOda: 'Next room',
   devam: 'Read More',
@@ -60,7 +62,7 @@ const en: Metin = {
     ust: 'Room by room', yesil: 'Living', son: 'Rooms', metin: 'Every room needs something different. We look at what you want first, then choose the devices.',
     cihazlar: 'Devices in this room',
     sahneBaslik: { on: 'Pick a', yesil: 'Scene', son: '' }, sahneAlt: 'See how one tap changes the whole home.', sahneSec: 'Scene',
-    isik: 'Lights', perde: 'Curtains', isi: 'Heating', kapi: 'Door', kamera: 'Camera',
+    incele: 'View', isik: 'Lights', perde: 'Curtains', isi: 'Heating', kapi: 'Door', kamera: 'Camera',
   },
   urunlerSayfasi: { ust: 'For your home', yesil: 'Smart', son: 'Products', metin: 'Six basic devices. They all connect to the same hub and you can add them in any order.' },
   urun: { ekle: 'Add to my list', cikar: 'Remove from my list', geri: 'All products', ozellik: 'Features', kurulum: 'Setup', sor: 'Ask About This', benzer: 'Works well with', oda: 'Good for' },
@@ -73,7 +75,7 @@ const en: Metin = {
     hata: { ozet: 'Some fields need your attention.', ad: 'Enter your first and last name.', eposta: 'Enter a valid email, such as name@example.com.', konu: 'Choose a subject.', mesaj: 'Write a message of at least 10 characters.', onay: 'Tick this box to continue.' },
     tamam: 'The form is complete, thank you.', tamamMetin: 'This is a course project, so the form does not deliver messages to a server. If you want your message to reach us, you can send it as an email.', epostaGonder: 'Send as Email', yeni: 'Write a new message',
   },
-  yok: { ust: 'Error 404', yesil: 'Lights', son: 'Out', metin: 'The page you are looking for is not here. The address may have changed or been mistyped.', buton: 'Back to Home' },
+  yok: { ust: 'Error 404', yesil: 'Lights', son: 'Out', metin: 'The page you are looking for is not here. The address may have changed or been mistyped. Move the torch around or turn the lights on.', buton: 'Back to Home' },
   altbilgi: { tanim: 'A smart home showcase that brings lighting, heating and security together in one hub.', sayfalar: 'Pages', iletisim: 'Contact', not: 'Final project for the Fundamentals of Web Design course. Products and services are examples.', tasarim: 'Interface design', uyarlama: 'adapted to the smart home topic', foto: 'Photos' },
 };
 

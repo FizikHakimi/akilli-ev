@@ -1,28 +1,16 @@
 ---
-// Ana sayfa girişi: solda arduvaz blok, sağda fotoğraf kaydırıcı, başlık ikisinin üstünden geçer.
-import { Image } from 'astro:assets';
-import salon from '../assets/salon-mavi.jpg';
-import salon2 from '../assets/salon-ahsap.jpg';
-import yatak from '../assets/yatak-odasi.jpg';
+// Ana sayfa girişi: tasarımın arduvaz bloğu cama döner, arkasındaki salonun ışığı panelden değişir.
 import { metinler } from '../icerik/metinler';
 import { sayfa, type Dil } from '../icerik/yollar';
 import Buton from './Buton.astro';
-import Oklar from './Oklar.astro';
+import Isikli from './Isikli.astro';
+import IsikPaneli from './IsikPaneli.astro';
 const { dil } = Astro.props as { dil: Dil };
-const m = metinler[dil];
-const k = m.kahraman;
-const kareler = dil === 'tr'
-  ? [{ g: salon, a: 'Güneş alan, mavi koltuklu bir salon', k: '74% 60%' }, { g: salon2, a: 'Ahşap duvarlı salon ve yemek alanı', k: '80% 60%' }, { g: yatak, a: 'Lambaları yanan bir yatak odası', k: '30% 50%' }]
-  : [{ g: salon, a: 'Sunlit living room with a blue sofa', k: '74% 60%' }, { g: salon2, a: 'Living room with a wooden wall and dining area', k: '80% 60%' }, { g: yatak, a: 'Bedroom with the lamps on', k: '30% 50%' }];
+const k = metinler[dil].kahraman;
 ---
-<section class="kahraman" data-kaydirici aria-labelledby="ana-baslik">
-  <div class="fotolar" id="ana-foto">
-    {kareler.map((x, i) => (
-      <Image class:list={['kare', i === 0 && 'etkin']} src={x.g} alt={x.a} data-kare={x.a} aria-hidden={i === 0 ? 'false' : 'true'} style={`object-position:${x.k}`}
-        widths={[420, 640, 828, 1180]} sizes="(min-width: 60rem) 65vw, 100vw" quality={i === 0 ? 62 : 66}
-        loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : 'low'} decoding="async" />
-    ))}
-  </div>
+<section class="kahraman" data-isik aria-labelledby="ana-baslik">
+  <Isikli ilk alt={dil === 'tr' ? 'Lambaderi ve tavan ışıkları yanan, mavi koltuklu bir salon' : 'Living room with a blue sofa, the floor lamp and ceiling lights on'} sizes="(min-width: 60rem) max(100vw, 1240px), 760px" />
+  <div class="blok cam cam-koyu" data-kir="90"></div>
   <div class="kap ic">
     <div class="yazi">
       <p class="ust-yazi">{k.ust}</p>
@@ -30,36 +18,38 @@ const kareler = dil === 'tr'
       <p class="metin">{k.metin}</p>
       <Buton href={sayfa('urunler', dil)}>{k.buton}</Buton>
     </div>
-    <div class="ok-yeri"><Oklar onceki={m.onceki} sonraki={m.sonraki} kontrol="ana-foto" /></div>
-    <p class="gizli" aria-live="polite" data-durum></p>
+    <div class="panel-yeri"><IsikPaneli dil={dil} /></div>
   </div>
 </section>
 <style>
-  .kahraman { position: relative; background: var(--arduvaz); }
-  .fotolar { position: relative; height: 25.5rem; overflow: hidden; background: #6f7d88; }
-  .fotolar::after { content: ''; position: absolute; inset: 0; background: var(--perde); }
-  .kare { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity var(--yavas) var(--egri); }
-  .kare.etkin { opacity: 1; }
-  .ic { position: relative; }
-  .yazi { padding-block: 3.25rem 4rem; }
+  .kahraman { position: relative; display: grid; overflow: clip; background: radial-gradient(60% 22rem at 95% 78%, #8a5a34, transparent), radial-gradient(70% 20rem at 0% 82%, #1d5f7c, transparent), #26303a; }
+  .kahraman > :global(.isikli) { position: absolute; inset: 0 0 auto; height: 31.5rem; --ox: 100%; --oy: 50%; }
+  .kahraman > :global(.isikli) { -webkit-mask: linear-gradient(#000 82%, transparent); mask: linear-gradient(#000 82%, transparent); background: none; }
+  .kahraman > :global(.isikli)::after { content: ''; position: absolute; inset: 0; background: var(--perde); opacity: 0.55; }
+  .ic { position: relative; display: grid; grid-template-rows: 30rem auto; padding-block: 0 1.25rem; }
+  .blok { position: absolute; inset: 27.2rem 0.75rem 0.75rem; }
+  .panel-yeri { grid-row: 1; align-self: end; margin: 0 -0.25rem -1rem; }
+  .yazi { grid-row: 2; padding: 2.4rem 0.6rem 2.2rem; }
   .ust-yazi { display: flex; align-items: center; gap: var(--b4); font-size: var(--yazi-3); font-weight: 600; letter-spacing: 0.1em; color: var(--beyaz); }
   .ust-yazi::after { content: ''; width: 5.75rem; height: 2px; background: var(--arduvaz-yazi); }
   h1 { margin-top: var(--b2); font: 700 var(--yazi-dev) / var(--yazi-dev-satir) var(--font-baslik); color: var(--beyaz); text-wrap: wrap; }
   h1 em { font-style: normal; color: var(--yesil-acik); }
   h1 span { display: block; }
-  .metin { max-width: 23rem; margin-block: var(--b4) var(--b6); color: var(--arduvaz-yazi); }
-  .ok-yeri { position: absolute; right: var(--kenar); top: calc(var(--dokunma) / -2 + 4px); }
+  .metin { max-width: 23rem; margin-block: var(--b4) var(--b5); color: var(--arduvaz-yazi); }
+  @media (min-width: 40rem) and (max-width: 59.99rem) { .panel-yeri { justify-self: end; width: 24rem; } }
 
   @media (min-width: 60rem) {
-    .kahraman { height: clamp(42rem, 56.7vw, 51rem); }
-    .fotolar { position: absolute; inset: 0 0 0 35.4%; height: auto; }
-    .fotolar::after { background: var(--perde), linear-gradient(90deg, rgb(44 54 63 / 0.72), rgb(44 54 63 / 0.4) 34%, rgb(44 54 63 / 0) 58%); }
-    .ic { height: 100%; }
-    .yazi { padding-block: clamp(10rem, 14.6vw, 13.1rem) 0; }
-    .ust-yazi { font-size: 1.125rem; text-transform: uppercase; letter-spacing: 0.06em; }
+    .kahraman { min-height: clamp(42rem, 56.7vw, 54rem); }
+    .kahraman > :global(.isikli) { inset: 0; height: auto; --oy: 38%; -webkit-mask: none; mask: none; }
+    .kahraman > :global(.isikli)::after { opacity: 1; background: linear-gradient(90deg, rgb(24 32 40 / 0.55) 34%, rgb(24 32 40 / 0.3) 46%, transparent 62%), linear-gradient(transparent 62%, rgb(24 32 40 / 0.45)); }
+    .blok { inset: 1rem auto 1rem 1rem; width: calc(35.4% - 1rem); border-radius: 2.75rem; }
+    .ic { position: static; grid-template-rows: 1fr; padding-block: 0; }
+    .yazi { grid-row: 1; position: relative; align-self: start; padding: clamp(10.5rem, 14.9vw, 13.4rem) 0 4rem; }
+    .panel-yeri { position: absolute; right: max(var(--kenar), calc((100% - var(--kap)) / 2)); bottom: 1.9rem; margin: 0; }
+    .ust-yazi { text-transform: uppercase; letter-spacing: 0.06em; }
     .ust-yazi::after { width: 6.9rem; margin-left: var(--b3); }
-    h1 { margin-top: var(--b5); }
+    h1 { margin-top: var(--b5); text-shadow: 0 2px 26px rgb(16 22 28 / 0.55); }
+    h1 em { text-shadow: none; }
     .metin { width: min(23rem, 28vw); margin-block: 1.75rem 2.25rem; }
-    .ok-yeri { top: auto; bottom: 1.9rem; }
   }
 </style>
