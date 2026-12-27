@@ -1,7 +1,7 @@
 ---
-import { Image } from 'astro:assets';
 import Sayfa from '../duzen/Sayfa.astro';
 import SayfaBasi from '../bilesenler/SayfaBasi.astro';
+import OdaFoto from '../bilesenler/OdaFoto.astro';
 import Sahne from '../bilesenler/Sahne.astro';
 import Kapanis from '../bilesenler/Kapanis.astro';
 import Simge from '../bilesenler/Simge.astro';
@@ -19,8 +19,8 @@ const m = metinler[dil].odalarSayfasi;
   <div class="bolum kap liste">
     {odalar.map((o, i) => (
       <article class:list={['izgara', 'oda', i % 2 && 'ters']} id={o.id} data-belir>
-        <div class="cerceve"><Image src={o.gorsel} alt={o.alt[dil]} style={`object-position:${o.konum}`} widths={[360, 640, 900, 1180]} sizes="(min-width: 60rem) 580px, 100vw" quality={66} loading="lazy" /></div>
-        <div class="yazi">
+        <div class="foto-yeri"><OdaFoto oda={o} dil={dil} sizes="(min-width: 60rem) 780px, 100vw" /></div>
+        <div class="yazi cam">
           <h2 class="baslik">{o.ad[dil]}</h2>
           <p>{o.uzun[dil]}</p>
           <h3>{m.cihazlar}</h3>
@@ -30,27 +30,25 @@ const m = metinler[dil].odalarSayfasi;
     ))}
   </div>
   <Sahne dil={dil} />
-  <div class="bosluk"></div>
   <Kapanis dil={dil} />
 </Sayfa>
 <style>
-  .liste { display: grid; gap: clamp(4rem, 7vw, 7rem); }
-  .oda { row-gap: var(--b7); align-items: center; scroll-margin-top: var(--b5); }
-  .cerceve { position: relative; margin: 0 1rem 0 0; }
-  .cerceve::before { content: ''; position: absolute; inset: 1rem -1rem -1.25rem 1.25rem; background: var(--nane); }
-  .cerceve :global(img) { position: relative; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
-  .yazi > p { margin-top: var(--b4); max-width: 34rem; }
-  h3 { margin-top: var(--b5); font-size: var(--yazi-3); }
-  li a { display: inline-flex; align-items: center; gap: var(--b3); min-height: var(--dokunma); font-weight: 600; color: var(--baslik); text-decoration: none; }
-  li a:hover { text-decoration: underline; text-underline-offset: 5px; }
-  li :global(svg) { color: var(--yesil-koyu); }
-  .bosluk { height: var(--bolum); }
+  .liste { display: grid; gap: clamp(4rem, 7vw, 6.5rem); }
+  .oda { align-items: center; scroll-margin-top: 6.5rem; }
+  .yazi { z-index: 3; width: auto; margin: -2.5rem 0.75rem 0; padding: 1.6rem 1.4rem; background: rgb(255 255 255 / 0.86); }
+  .oda :global(.nokta:has([aria-expanded='true'])) { z-index: 9; } /* açık cihaz kartı metin kartının üstünde kalır */
+  .foto-yeri { position: relative; }
+  .yazi > p { margin-top: var(--b3); }
+  h3 { margin-top: var(--b4); font-size: var(--yazi-3); }
+  ul { display: flex; flex-wrap: wrap; gap: var(--b2); margin-top: var(--b2); }
+  li a { display: inline-flex; align-items: center; gap: var(--b2); min-height: var(--dokunma); padding: 0 var(--b3) 0 var(--b4); border-radius: var(--kose-hap); background: rgb(197 232 199 / 0.7); box-shadow: inset 0 1px 1px #fff, 0 3px 10px rgb(70 99 73 / 0.16); font-weight: 600; color: var(--baslik); text-decoration: none; transition: background var(--hizli), transform var(--hizli) var(--egri); }
+  li a:hover { background: var(--nane); transform: translateY(-2px); }
+  li :global(svg) { color: var(--yesil-basili); }
   @media (min-width: 60rem) {
-    .oda .cerceve { grid-column: 1 / 7; margin: 0; }
-    .cerceve::before { inset: 1.75rem -1.5rem -2rem 2rem; }
-    .oda .yazi { grid-column: 8 / -1; }
-    .oda.ters .cerceve { grid-column: 7 / -1; order: 2; }
-    .ters .cerceve::before { inset: 1.75rem 2rem -2rem -1.5rem; }
+    .oda > * { grid-row: 1; }
+    .oda .foto-yeri { grid-column: 1 / 9; }
+    .oda .yazi { grid-column: 8 / -1; margin: 0; padding: 2.4rem; }
+    .oda.ters .foto-yeri { grid-column: 5 / -1; }
     .oda.ters .yazi { grid-column: 1 / 6; }
   }
 </style>

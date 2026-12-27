@@ -1,5 +1,6 @@
 ---
 import { Image, getImage } from 'astro:assets';
+import zemin from '../assets/zemin-acik.jpg';
 import Sayfa from '../duzen/Sayfa.astro';
 import Buton from '../bilesenler/Buton.astro';
 import Simge from '../bilesenler/Simge.astro';
@@ -12,6 +13,7 @@ import { digerDil, sayfa, type Dil } from '../icerik/yollar';
 const { dil, urun: u } = Astro.props as { dil: Dil; urun: Urun };
 const m = metinler[dil];
 const buyuk = await getImage({ src: u.gorsel, format: 'webp', width: u.gorsel.width });
+const arka = (await getImage({ src: zemin, width: 640, format: 'webp', quality: 50 })).src;
 const tam = (y: string) => new URL(y, Astro.site).href;
 const veri = [
   { '@context': 'https://schema.org', '@type': 'Product', name: u.ad[dil], description: u.ozet[dil], category: turAdi(u.tur, dil), image: tam(buyuk.src), url: tam(urunAdresi(u, dil)) },
@@ -19,8 +21,9 @@ const veri = [
 ];
 ---
 <Sayfa dil={dil} etkin="urunler" digerAdres={urunAdresi(u, digerDil(dil))} veri={veri} baslik={`${u.ad[dil]} | ${m.siteAdi}`} aciklama={`${u.ozet[dil]} ${u.ozellik[dil].join(', ')}.`}>
-  <section class="giris" aria-labelledby="ana-baslik">
-    <div class="resim"><Image src={u.gorsel} alt={u.alt[dil]} width={u.gorsel.width} quality={84} loading="eager" fetchpriority="high" /></div>
+  <section class="giris" aria-labelledby="ana-baslik" style={`--arka:url(${arka})`}>
+    <div class="resim" data-egil><span class="halka cam cam-nane"></span><Image src={u.gorsel} alt={u.alt[dil]} width={u.gorsel.width} quality={84} loading="eager" fetchpriority="high" /></div>
+    <div class="blok cam cam-koyu" data-kir="80"></div>
     <div class="kap"><div class="yazi">
       <a class="geri" href={sayfa('urunler', dil)}><Simge ad="sol" boy={18} /> {m.urun.geri}</a>
       <p class="tur">{turAdi(u.tur, dil)}</p>
@@ -35,21 +38,27 @@ const veri = [
       <h3>{m.urun.oda}</h3>
       <ul class="oda">{odalar.filter((o) => u.odalar.includes(o.id)).map((o) => <li><a href={`${sayfa('odalar', dil)}#${o.id}`}>{o.ad[dil]}</a></li>)}</ul>
     </section>
-    <section class="kur"><h2 class="baslik">{m.urun.kurulum}</h2><ol>{u.kurulum[dil].map((k) => <li>{k}</li>)}</ol></section>
+    <section class="kur cam"><h2 class="baslik">{m.urun.kurulum}</h2><ol>{u.kurulum[dil].map((k) => <li>{k}</li>)}</ol></section>
   </div>
   <section class="kap benzer" aria-labelledby="benzer"><h2 class="baslik" id="benzer">{m.urun.benzer}</h2>
     <div class="izgara kartlar">{u.benzer.map((b) => <UrunKarti urun={urunBul(b)} dil={dil} />)}</div>
   </section>
 </Sayfa>
 <style>
-  .giris { position: relative; background: var(--arduvaz); }
-  .resim { display: grid; place-items: center; min-height: 23rem; padding: 6rem var(--kenar) var(--b6); background: linear-gradient(var(--arduvaz) 0 4.5rem, var(--nane) 4.5rem); }
-  .resim :global(img) { width: auto; max-height: 15rem; filter: drop-shadow(0 18px 18px rgb(70 99 73 / 0.35)); }
-  .yazi { padding-block: var(--b5) var(--b7); }
+  .giris { position: relative; display: grid; align-items: end; overflow: clip; background: linear-gradient(rgb(197 232 199 / 0.5), rgb(197 232 199 / 0.25)), var(--arka) center / cover, var(--nane); }
+  .resim { position: relative; display: grid; place-items: center; min-height: 26rem; padding: 6rem var(--kenar) 2.5rem; perspective: 900px; }
+  .resim > * { grid-area: 1 / 1; }
+  .halka { width: 17rem; aspect-ratio: 1; border-radius: 50%; animation: suzul 7s ease-in-out infinite alternate; }
+  .halka::after { content: ''; position: absolute; inset: 14%; border-radius: 50%; background: radial-gradient(circle at 35% 25%, rgb(255 255 255 / 0.75), rgb(255 255 255 / 0.1) 60%); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.6); }
+  @keyframes suzul { from { transform: translateY(-6px); } to { transform: translateY(8px); } }
+  .resim :global(img) { position: relative; width: auto; max-width: 13.5rem; max-height: 13rem; object-fit: contain; filter: drop-shadow(0 26px 20px rgb(48 84 54 / 0.42)); transform: rotateX(calc(var(--ex, 0deg) * 2)) rotateY(calc(var(--ey, 0deg) * 2)); transition: transform 420ms var(--egri); }
+  .blok { position: absolute; inset: 24.5rem 0.75rem 0.75rem; }
+  .giris > .kap { position: relative; }
+  .yazi { padding: 0.4rem 0.6rem 2.6rem; }
   .geri { display: inline-flex; align-items: center; gap: var(--b2); min-height: var(--dokunma); color: var(--arduvaz-yazi); text-decoration: none; }
   .geri:hover { color: var(--beyaz); text-decoration: underline; text-underline-offset: 5px; }
   .geri:focus-visible { outline-color: var(--beyaz); box-shadow: 0 0 0 6px var(--baslik); }
-  .tur { margin-top: var(--b4); color: var(--arduvaz-yazi); }
+  .tur { margin-top: var(--b3); color: var(--arduvaz-yazi); }
   h1 { font: 700 var(--yazi-sayfa) / 1.08 var(--font-baslik); color: var(--beyaz); }
   .ozet { max-width: 26rem; margin-block: var(--b4) var(--b5); font-size: var(--yazi-3); color: var(--arduvaz-yazi); }
   .eylem { display: flex; align-items: center; gap: var(--b4); }
@@ -58,24 +67,28 @@ const veri = [
   .govde { row-gap: var(--b7); }
   .anlat > p { max-width: 36rem; margin-block: var(--b4) var(--b5); }
   .ozellik li { display: flex; align-items: center; gap: var(--b3); padding-block: var(--b2); color: var(--baslik); font-weight: 500; }
-  .ozellik :global(svg) { flex: none; color: var(--yesil-koyu); }
+  .ozellik :global(svg) { flex: none; padding: 4px; width: 28px; height: 28px; border-radius: 50%; background: var(--nane); color: var(--yesil-basili); }
   h3 { margin-top: var(--b5); font-size: var(--yazi-3); }
   .oda { display: flex; flex-wrap: wrap; column-gap: var(--b5); }
   .oda a { display: inline-flex; align-items: center; min-height: var(--dokunma); text-underline-offset: 5px; }
   .oda a:hover { color: var(--baslik); }
-  ol { counter-reset: adim; margin-top: var(--b4); }
-  ol li { counter-increment: adim; display: grid; grid-template-columns: 2.75rem 1fr; align-items: center; min-height: 4rem; padding-block: var(--b3); border-bottom: 1px solid var(--cizgi); }
-  ol li::before { content: counter(adim); font: 700 1.75rem / 1 var(--font-baslik); color: var(--yesil-koyu); }
-  .benzer { padding-bottom: var(--bolum); }
+  .kur { padding: 1.8rem 1.5rem; }
+  ol { counter-reset: adim; margin-top: var(--b3); }
+  ol li { counter-increment: adim; display: grid; grid-template-columns: 3.5rem 1fr; align-items: center; min-height: 4.25rem; padding-block: var(--b3); }
+  ol li + li { border-top: 1px solid var(--cizgi); }
+  ol li::before { content: counter(adim); display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: var(--yesil-basili); box-shadow: inset 0 1px 1px rgb(255 255 255 / 0.6), inset 0 -6px 9px -6px rgb(255 255 255 / 0.5); font: 700 1.25rem / 1 var(--font-baslik); color: var(--beyaz); }
+  .benzer { position: relative; margin-bottom: var(--bolum); }
   .kartlar { row-gap: var(--oluk); margin-top: var(--b5); }
   @media (min-width: 40rem) { .kartlar > :global(.kart) { grid-column: span 6; } }
   @media (min-width: 60rem) {
-    .giris { min-height: 38rem; }
-    .resim { position: absolute; inset: 0 0 0 48%; padding: 8rem var(--b7) var(--b7); background: linear-gradient(var(--arduvaz) 0 8.5rem, var(--nane) 8.5rem); }
-    .resim :global(img) { max-height: 22rem; }
-    .yazi { width: 45%; padding-block: 9.5rem var(--b8); }
+    .giris { min-height: 44rem; align-items: center; }
+    .resim { position: absolute; inset: 0 0 0 48%; padding: 7rem var(--b6) 1rem; }
+    .halka { width: min(29rem, 38vw); }
+    .resim :global(img) { max-width: min(24rem, 30vw); min-height: 15rem; max-height: 24rem; }
+    .blok { inset: 1rem auto 1rem 1rem; width: calc(48% - 1rem); border-radius: 2.75rem; }
+    .yazi { width: 40%; padding: 8rem 0 3rem; }
     .anlat { grid-column: 1 / 7; }
-    .kur { grid-column: 8 / -1; }
+    .kur { grid-column: 8 / -1; align-self: start; padding: 2.4rem; }
     .kartlar > :global(.kart) { grid-column: span 4; }
   }
 </style>

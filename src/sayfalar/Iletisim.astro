@@ -1,4 +1,6 @@
 ---
+import { getImage } from 'astro:assets';
+import zemin from '../assets/zemin-mutfak.jpg';
 import Sayfa from '../duzen/Sayfa.astro';
 import SayfaBasi from '../bilesenler/SayfaBasi.astro';
 import Buton from '../bilesenler/Buton.astro';
@@ -9,12 +11,13 @@ import type { Dil } from '../icerik/yollar';
 const { dil } = Astro.props as { dil: Dil };
 const T = dil === 'tr';
 const m = metinler[dil].iletisim;
+const arka = (await getImage({ src: zemin, width: 640, format: 'webp', quality: 50 })).src;
 const adlar = Object.fromEntries(urunler.map((u) => [u.id, u.ad[dil]]));
 ---
 <Sayfa dil={dil} etkin="iletisim" baslik={T ? 'İletişim | Evinizi anlatın, cihaz listenizi çıkaralım' : 'Contact | Tell us about your home'} aciklama={T ? 'Akıllı ev kurulumu ya da ürünler için bize yazın. Listenize eklediğiniz cihazlar formda sizi bekler.' : 'Write to us about a smart home setup or a product. The devices on your list are waiting in the form.'}>
   <SayfaBasi ust={m.ust} yesil={m.yesil} son={m.son} metin={m.metin} gorsel={gorsel} alt={T ? 'Duvardaki akıllı ev ekranına dokunan bir el' : 'A hand touching the smart home screen on the wall'} />
-  <div class="kap bolum izgara">
-    <section class="form-yeri" aria-labelledby="form-baslik">
+  <div class="bant" style={`--arka:url(${arka})`}><div class="kap izgara">
+    <section class="form-yeri cam" aria-labelledby="form-baslik">
       <h2 class="baslik" id="form-baslik">{m.form}</h2>
       <p class="alt-baslik">{m.zorunlu}</p>
       <form id="form" novalidate data-hata={JSON.stringify(m.hata)} data-bekle={m.gonderiliyor} data-eposta={EPOSTA}>
@@ -32,30 +35,34 @@ const adlar = Object.fromEntries(urunler.map((u) => [u.id, u.ad[dil]]));
       </div>
     </section>
     <aside class="yan">
-      <section class="listem" aria-labelledby="listem"><h2 id="listem">{m.listem}</h2><ul id="liste" data-adlar={JSON.stringify(adlar)}></ul><p id="bos">{m.bos}</p></section>
+      <section class="listem cam cam-nane" aria-labelledby="listem"><h2 id="listem">{m.listem}</h2><ul id="liste" data-adlar={JSON.stringify(adlar)}></ul><p id="bos">{m.bos}</p></section>
       <h2>{m.adresBaslik}</h2><address>{m.adres.map((s) => <>{s}<br /></>)}</address>
       <h2>{m.epostaBaslik}</h2><p><a class="eposta" href={`mailto:${EPOSTA}`}>{EPOSTA}</a></p>
     </aside>
-  </div>
+  </div></div>
 </Sayfa>
 <style>
-  .izgara { row-gap: var(--b7); }
+  .bant { margin: 0.5rem; padding-block: 0.75rem 3rem; border-radius: calc(var(--kose-panel) + 0.5rem); background: linear-gradient(rgb(255 255 255 / 0.45), rgb(255 255 255 / 0.6)), var(--arka) center / cover; }
+  .bant .kap { --k: 0.75rem; max-width: calc(var(--kap) + 2 * var(--k)); padding-inline: var(--k); }
+  .izgara { row-gap: var(--b6); }
+  .form-yeri { padding: 1.8rem 1.25rem; background: rgb(255 255 255 / 0.88); }
+  .yan { padding-inline: 0.75rem; color: var(--baslik); }
   form { display: grid; gap: var(--b4); margin-top: var(--b5); }
   form[hidden] { display: none; }
   .alan { display: grid; gap: var(--b2); }
   label { font-weight: 600; color: var(--baslik); }
   label span { color: var(--hata); }
-  input:not([type='checkbox']), select, textarea { width: 100%; min-height: 3.25rem; padding: var(--b3) var(--b4); border: 1px solid #87908f; background: var(--beyaz); color: var(--baslik); transition: border-color var(--hizli), box-shadow var(--hizli); }
+  input:not([type='checkbox']), select, textarea { width: 100%; min-height: 3.25rem; padding: var(--b3) var(--b4); border: 1px solid #87908f; border-radius: var(--kose); background: var(--beyaz); color: var(--baslik); transition: border-color var(--hizli), box-shadow var(--hizli); }
   textarea { resize: vertical; }
   input:hover, select:hover, textarea:hover { border-color: var(--baslik); }
   input:not([type='checkbox']):focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid var(--yesil-koyu); outline-offset: 0; border-color: var(--yesil-koyu); box-shadow: none; }
   [aria-invalid='true'] { border-color: var(--hata) !important; box-shadow: inset 0 0 0 1px var(--hata) !important; }
   .hata { font-size: var(--yazi-kucuk); font-weight: 500; color: var(--hata); }
   .hata:empty { display: none; }
-  .ozet { padding: var(--b3) var(--b4); border: 1px solid var(--hata); color: var(--hata); font-weight: 600; }
+  .ozet { padding: var(--b3) var(--b4); border-radius: var(--kose); background: #fff; border: 1px solid var(--hata); color: var(--hata); font-weight: 600; }
   .onay { grid-template-columns: var(--dokunma) 1fr; align-items: center; gap: 0 var(--b2); }
   .onay input { appearance: none; display: grid; place-items: center start; width: var(--dokunma); height: var(--dokunma); margin: 0; }
-  .onay input::before { content: ''; width: 1.6rem; height: 1.6rem; border: 1px solid #87908f; background: var(--beyaz); }
+  .onay input::before { content: ''; width: 1.6rem; height: 1.6rem; border-radius: 0.5rem; border: 1px solid #87908f; background: var(--beyaz); }
   .onay input:checked::before { border-color: var(--yesil-koyu); background: var(--yesil-koyu) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 80% no-repeat; }
   .onay input[aria-invalid='true'] { box-shadow: none !important; }
   .onay input[aria-invalid='true']::before { border: 2px solid var(--hata); }
@@ -63,7 +70,7 @@ const adlar = Object.fromEntries(urunler.map((u) => [u.id, u.ad[dil]]));
   .onay .hata { grid-column: 1 / -1; }
   form :global(.buton) { justify-self: start; min-width: 11.25rem; margin-top: var(--b2); }
   form :global(.buton:focus-visible), .tamam :global(.buton:focus-visible) { outline: 3px solid var(--baslik); outline-offset: 3px; box-shadow: none; }
-  .tamam { margin-top: var(--b5); padding: var(--b5); background: var(--nane); color: var(--baslik); }
+  .tamam { margin-top: var(--b5); padding: var(--b5); border-radius: var(--kose-kart); background: var(--nane); color: var(--baslik); }
   .tamam:focus { outline: none; }
   .tamam h3 { font-size: var(--yazi-2); }
   .tamam p { margin-block: var(--b3) var(--b5); max-width: 34rem; }
@@ -72,10 +79,14 @@ const adlar = Object.fromEntries(urunler.map((u) => [u.id, u.ad[dil]]));
   .yan h2 { margin-bottom: var(--b2); font-size: var(--yazi-2); }
   .yan address, .yan section { margin-bottom: var(--b6); font-style: normal; }
   .eposta { display: inline-flex; align-items: center; min-height: var(--dokunma); color: var(--baslik); text-underline-offset: 5px; }
-  .listem { padding: var(--b5); background: var(--nane); color: var(--baslik); }
+  .listem { margin-inline: -0.75rem; padding: var(--b5); }
   .listem :global(li) { padding-block: var(--b1); font-weight: 600; }
   .listem ul:empty { display: none; }
   .listem ul:not(:empty) + p { display: none; }
-  @media (min-width: 60rem) { .form-yeri { grid-column: 1 / 8; } .yan { grid-column: 9 / -1; } }
+  @media (min-width: 60rem) {
+    .bant { margin: 1rem; padding-block: 4.5rem 5rem; }
+    .bant .kap { --k: calc(var(--kenar) - 1rem); }
+    .form-yeri { grid-column: 1 / 9; padding: 3rem; } .yan { grid-column: 9 / -1; padding-left: var(--b5); } .listem { margin-left: 0; }
+  }
 </style>
 <script>import '../betikler/form';</script>
