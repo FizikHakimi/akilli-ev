@@ -6,7 +6,7 @@ const yollar: Record<SayfaAdi, Record<Dil, string>> = {
   odalar: { tr: 'odalar/', en: 'en/rooms/' },
   urunler: { tr: 'urunler/', en: 'en/products/' },
   iletisim: { tr: 'iletisim/', en: 'en/contact/' },
-  yok: { tr: '404/', en: 'en/404/' },
+  yok: { tr: '404.html', en: 'en/404/' },
 };
 
 const kok = import.meta.env.BASE_URL.replace(/\/?$/, '/');

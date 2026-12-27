@@ -1,0 +1,33 @@
+---
+// 404: fotoğraf karanlıktır, düğmenin üstüne gelince ya da odaklanınca ışık yanar.
+import { Image } from 'astro:assets';
+import Sayfa from '../duzen/Sayfa.astro';
+import Buton from '../bilesenler/Buton.astro';
+import gorsel from '../assets/ampul-kamera.jpg';
+import { metinler } from '../icerik/metinler';
+import { adres, sayfa, type Dil } from '../icerik/yollar';
+const { dil } = Astro.props as { dil: Dil };
+const m = metinler[dil].yok;
+---
+<Sayfa dil={dil} etkin="yok" indeksleme={false} baslik={dil === 'tr' ? 'Sayfa bulunamadı | Akıllı Ev' : 'Page not found | Smart Home'} aciklama={m.metin}>
+  {dil === 'tr' && <script is:inline define:vars={{ en: adres('en/'), hedef: sayfa('yok', 'en') }}>if (location.pathname.startsWith(en)) location.replace(hedef);</script>}
+  <section class="yok" aria-labelledby="ana-baslik">
+    <div class="foto"><Image src={gorsel} alt={dil === 'tr' ? 'Karanlıkta duran ampuller ve kamera' : 'Bulbs and a camera in the dark'} widths={[420, 640, 828, 1117]} sizes="(min-width: 64rem) 65vw, 100vw" quality={62} loading="eager" fetchpriority="high" /></div>
+    <div class="kap"><div class="yazi">
+      <p class="ust-yazi">{m.ust}</p><h1 id="ana-baslik"><em>{m.yesil}</em> {m.son}</h1><p class="metin">{m.metin}</p>
+      <Buton href={sayfa('anasayfa', dil)}>{m.buton}</Buton>
+    </div></div>
+  </section>
+</Sayfa>
+<style>
+  .yok { position: relative; background: var(--arduvaz); border-bottom: 1px solid rgb(255 255 255 / 0.22); }
+  .foto { height: 20rem; overflow: hidden; background: #20282f; }
+  .foto :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 30% 100%; filter: brightness(0.32) saturate(0.6); transition: filter 600ms var(--egri); }
+  .yok:has(.buton:hover, .buton:focus-visible) .foto :global(img) { filter: none; }
+  .yazi { position: relative; padding-block: 2.5rem 4rem; }
+  .ust-yazi { font-size: var(--yazi-3); font-weight: 600; letter-spacing: 0.06em; color: var(--beyaz); }
+  h1 { margin-top: var(--b2); font: 700 var(--yazi-dev) / var(--yazi-dev-satir) var(--font-baslik); color: var(--beyaz); }
+  h1 em { font-style: normal; color: var(--yesil-acik); }
+  .metin { max-width: 24rem; margin-block: var(--b4) var(--b6); color: var(--arduvaz-yazi); }
+  @media (min-width: 64rem) { .yok { min-height: 46rem; } .foto { position: absolute; inset: 0 0 0 35.4%; height: auto; } .yazi { padding-block: 13rem 4rem; } .metin { max-width: 21rem; } }
+</style>
