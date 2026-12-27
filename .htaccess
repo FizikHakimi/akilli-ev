@@ -4,8 +4,10 @@ ErrorDocument 404 /404.html
 </If>
 AddType image/webp .webp
 AddType font/woff2 .woff2
+AddType video/mp4 .mp4
+AddType text/vtt .vtt
 <IfModule mod_headers.c>
-  <FilesMatch "\.(webp|woff2|svg|jpg|png)$">
+  <FilesMatch "\.(webp|woff2|svg|jpg|png|mp4)$">
     Header set Cache-Control "public, max-age=31536000"
   </FilesMatch>
 </IfModule>
