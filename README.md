@@ -22,7 +22,7 @@ Işık, ısı ve güvenlik cihazlarını oda oda tanıtan, Türkçe ve İngilizc
 
 ## Kurulum
 
-Node.js 22.12 veya üstü gerekir.
+Node.js 22.23 veya üstü gerekir.
 
 ```bash
 npm install
