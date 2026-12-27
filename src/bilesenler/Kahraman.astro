@@ -37,7 +37,7 @@ const kareler = dil === 'tr'
 <style>
   .kahraman { position: relative; background: var(--arduvaz); }
   .fotolar { position: relative; height: 25.5rem; overflow: hidden; background: #6f7d88; }
-  .fotolar::after { content: ''; position: absolute; inset: 0; background: linear-gradient(rgb(44 54 63 / 0.72), rgb(44 54 63 / 0.18) 40%, rgb(44 54 63 / 0.05)); }
+  .fotolar::after { content: ''; position: absolute; inset: 0; background: var(--perde); }
   .kare { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity var(--yavas) var(--egri); }
   .kare.etkin { opacity: 1; }
   .ic { position: relative; }
@@ -53,7 +53,7 @@ const kareler = dil === 'tr'
   @media (min-width: 64rem) {
     .kahraman { height: clamp(42rem, 56.7vw, 51rem); }
     .fotolar { position: absolute; inset: 0 0 0 35.4%; height: auto; }
-    .fotolar::after { background: linear-gradient(rgb(44 54 63 / 0.62), rgb(44 54 63 / 0) 32%), linear-gradient(90deg, rgb(44 54 63 / 0.72), rgb(44 54 63 / 0.4) 34%, rgb(44 54 63 / 0) 58%); }
+    .fotolar::after { background: var(--perde), linear-gradient(90deg, rgb(44 54 63 / 0.72), rgb(44 54 63 / 0.4) 34%, rgb(44 54 63 / 0) 58%); }
     .ic { height: 100%; }
     .yazi { padding-block: clamp(10rem, 14.6vw, 13.1rem) 0; }
     .ust-yazi { font-size: 1.125rem; text-transform: uppercase; letter-spacing: 0.06em; }

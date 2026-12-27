@@ -31,13 +31,13 @@ const b = metinler[dil].urunlerBolumu;
   .tumu :global(svg) { color: var(--yesil-koyu); transition: transform var(--hizli) var(--egri); }
   .tumu:hover { color: var(--baslik); }
   .tumu:hover :global(svg) { transform: translateX(4px); }
-  .sekmeler { display: flex; flex-wrap: wrap; column-gap: var(--b5); margin-block: var(--b1) var(--b4); }
+  .sekmeler { display: flex; flex-wrap: wrap; column-gap: 0.75rem; margin-block: var(--b1) var(--b4); }
   .sekmeler button { position: relative; min-width: var(--dokunma); min-height: var(--dokunma); padding: 0; border: 0; background: none; text-align: left; }
   .sekmeler button::after { content: ''; position: absolute; inset: auto 0 6px; height: 2px; background: var(--yesil); transform: scaleX(0); transform-origin: left; transition: transform var(--hizli) var(--egri); }
   .sekmeler button:hover { color: var(--baslik); }
   .sekmeler [aria-pressed='true'] { color: var(--baslik); font-weight: 600; }
   .sekmeler [aria-pressed='true']::after { transform: scaleX(1); }
   .kartlar { row-gap: var(--oluk); }
-  @media (min-width: 40rem) { .kartlar > :global(.kart) { grid-column: span 6; } }
+  @media (min-width: 40rem) { .sekmeler { column-gap: var(--b5); } .kartlar > :global(.kart) { grid-column: span 6; } }
   @media (min-width: 64rem) { .kartlar > :global(.kart) { grid-column: span 4; } .dortlu > :global(.kart) { grid-column: span 3; min-height: 20.5rem; } }
 </style>

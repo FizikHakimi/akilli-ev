@@ -1,0 +1,19 @@
+---
+import Sayfa from '../duzen/Sayfa.astro';
+import SayfaBasi from '../bilesenler/SayfaBasi.astro';
+import UrunListesi from '../bilesenler/UrunListesi.astro';
+import Kapanis from '../bilesenler/Kapanis.astro';
+import gorsel from '../assets/telefon-ve-cihazlar.jpg';
+import { urunler, urunAdresi } from '../icerik/urunler';
+import { metinler } from '../icerik/metinler';
+import type { Dil } from '../icerik/yollar';
+const { dil } = Astro.props as { dil: Dil };
+const T = dil === 'tr';
+const m = metinler[dil].urunlerSayfasi;
+const veri = [{ '@context': 'https://schema.org', '@type': 'ItemList', name: `${m.yesil} ${m.son}`, itemListElement: urunler.map((u, i) => ({ '@type': 'ListItem', position: i + 1, name: u.ad[dil], url: new URL(urunAdresi(u, dil), Astro.site).href })) }];
+---
+<Sayfa dil={dil} etkin="urunler" veri={veri} baslik={T ? 'Ürünler | Akıllı ampul, priz, kilit ve kamera' : 'Products | Smart bulb, plug, lock and camera'} aciklama={T ? 'Altı temel akıllı ev cihazı: ampul, priz, iç mekân kamerası, kapı kilidi, duman dedektörü ve ev merkezi.' : 'Six basic smart home devices: bulb, plug, indoor camera, door lock, smoke detector and home hub.'}>
+  <SayfaBasi ust={m.ust} yesil={m.yesil} son={m.son} metin={m.metin} gorsel={gorsel} alt={T ? 'Telefonun çevresinde ampul, kamera ve algılayıcılar' : 'Bulb, camera and sensors around a phone'} />
+  <UrunListesi dil={dil} baslikli={false} />
+  <Kapanis dil={dil} />
+</Sayfa>

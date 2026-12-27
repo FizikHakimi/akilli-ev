@@ -1,0 +1,6 @@
+---
+import S from '../../../sayfalar/UrunDetay.astro';
+import { urunler } from '../../../icerik/urunler';
+export const getStaticPaths = () => urunler.map((urun) => ({ params: { slug: urun.slug.en }, props: { urun } }));
+---
+<S dil="en" urun={Astro.props.urun} />
