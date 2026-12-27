@@ -52,6 +52,8 @@
   /* Köşe, gölge, dokunma alanı, hareket */
   --kose: 0;
   --kose-daire: 50%;
+  /* menünün arkasında fotoğrafı koyultan perde: beyaz yazı her fotoğrafta okunur */
+  --perde: linear-gradient(rgb(44 54 63 / 0.76), rgb(44 54 63 / 0.7) 6rem, rgb(44 54 63 / 0) 15rem);
   --golge: 0 10px 24px rgb(70 86 100 / 0.14);
   --dokunma: 2.75rem;
   --buton-y: 3.75rem;
