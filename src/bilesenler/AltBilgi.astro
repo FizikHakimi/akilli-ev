@@ -1,0 +1,40 @@
+---
+import { metinler, EPOSTA } from '../icerik/metinler';
+import { sayfa, type Dil } from '../icerik/yollar';
+import Logo from './Logo.astro';
+const { dil } = Astro.props as { dil: Dil };
+const m = metinler[dil];
+---
+<footer class="alt">
+  <div class="kap izgara">
+    <div class="marka"><Logo yazi={m.logo} href={sayfa('anasayfa', dil)} /><p>{m.altbilgi.tanim}</p></div>
+    <nav class="sutun" aria-labelledby="alt-sayfa">
+      <h2 id="alt-sayfa">{m.altbilgi.sayfalar}</h2>
+      <ul>{(['anasayfa', 'odalar', 'urunler', 'iletisim'] as const).map((a) => <li><a href={sayfa(a, dil)}>{m.menu[a]}</a></li>)}</ul>
+    </nav>
+    <div class="sutun genis">
+      <h2>{m.altbilgi.iletisim}</h2>
+      <address>{m.iletisim.adres.map((s) => <>{s}<br /></>)}<a href={`mailto:${EPOSTA}`}>{EPOSTA}</a></address>
+    </div>
+    <p class="not">{m.altbilgi.not} {m.altbilgi.tasarim}: <a href="https://www.figma.com/community/file/1377644520349162373/free-furniture-responsive-landing-page">Huma Studio</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), {m.altbilgi.uyarlama}. {m.altbilgi.foto}: <a href="https://www.pexels.com/">Pexels</a>.</p>
+  </div>
+</footer>
+<style>
+  .alt { padding-block: var(--b8) var(--b6); background: var(--arduvaz); color: var(--arduvaz-yazi); }
+  .izgara { row-gap: var(--b6); }
+  .marka p { max-width: 20rem; margin-top: var(--b3); }
+  h2 { margin-bottom: var(--b2); font-size: var(--yazi-3); color: var(--beyaz); }
+  a { text-underline-offset: 4px; }
+  .sutun a { display: inline-flex; align-items: center; min-height: var(--dokunma); }
+  .sutun li a { text-decoration: none; }
+  a:hover { color: var(--beyaz); text-decoration: underline; }
+  a:focus-visible { outline-color: var(--beyaz); box-shadow: 0 0 0 6px var(--baslik); }
+  address { font-style: normal; }
+  .not { padding-top: var(--b5); border-top: 1px solid rgb(255 255 255 / 0.22); font-size: var(--yazi-kucuk); }
+  .not a { display: inline-block; padding-block: var(--b3); margin-block: calc(-1 * var(--b3)); }
+  @media (min-width: 48rem) {
+    .marka { grid-column: 1 / 6; }
+    .sutun { grid-column: 6 / 9; }
+    .genis { grid-column: 9 / -1; }
+  }
+</style>

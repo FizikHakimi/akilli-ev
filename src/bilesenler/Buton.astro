@@ -1,0 +1,12 @@
+---
+interface Props { href?: string; type?: 'button' | 'submit'; class?: string; [k: string]: unknown }
+const { href, type = 'button', class: sinif, ...kalan } = Astro.props;
+---
+{href ? <a class:list={['buton', sinif]} href={href} {...kalan}><slot /></a> : <button class:list={['buton', sinif]} type={type} {...kalan}><slot /></button>}
+<style is:global>
+  .buton { display: inline-flex; align-items: center; justify-content: center; min-height: var(--buton-y); padding: var(--b3) var(--b6); border: 0; border-radius: var(--kose); background: var(--yesil-koyu); color: var(--beyaz); font-size: 1.1875rem; font-weight: 700; line-height: 1.2; text-align: center; text-decoration: none; transition: background var(--hizli), transform var(--hizli) var(--egri); }
+  .buton:hover { background: var(--yesil-basili); }
+  .buton:active { transform: translateY(2px); }
+  .buton:focus-visible { outline-color: var(--beyaz); box-shadow: 0 0 0 6px var(--baslik); outline-offset: 0; }
+  .buton:disabled { background: var(--pasif); cursor: not-allowed; transform: none; }
+</style>

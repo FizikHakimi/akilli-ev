@@ -1,0 +1,11 @@
+---
+interface Props { ad: 'sol' | 'sag' | 'sepet' | 'tamam'; boy?: number }
+const { ad, boy = 20 } = Astro.props;
+const cizim = {
+  sol: '<path d="m14.5 5-7 7 7 7"/>',
+  sag: '<path d="m9.5 5 7 7-7 7"/>',
+  sepet: '<path d="M3 4h2.6l2.2 11h10.4L20.5 8H6.4"/><circle cx="9.5" cy="19.3" r="1.4"/><circle cx="16.5" cy="19.3" r="1.4"/>',
+  tamam: '<path d="m4.5 12.5 5 5 10-11"/>',
+}[ad];
+---
+<svg width={boy} height={boy} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" aria-hidden="true" set:html={cizim} />

@@ -1,0 +1,15 @@
+---
+interface Props { onceki: string; sonraki: string; kontrol?: string }
+const { onceki, sonraki, kontrol } = Astro.props;
+import Simge from './Simge.astro';
+---
+<div class="oklar">
+  <button type="button" data-yon="-1" aria-label={onceki} aria-controls={kontrol}><Simge ad="sol" /></button>
+  <button type="button" data-yon="1" aria-label={sonraki} aria-controls={kontrol}><Simge ad="sag" /></button>
+</div>
+<style>
+  .oklar { display: flex; gap: var(--b3); }
+  button { display: grid; place-items: center; width: var(--dokunma); height: var(--dokunma); padding: 0; border: 0; background: rgb(241 243 240 / 0.94); color: var(--yesil-koyu); transition: background var(--hizli), color var(--hizli); }
+  button:hover { background: var(--yesil-koyu); color: var(--beyaz); }
+  @media (min-width: 64rem) { .oklar { gap: var(--b4); } button { width: 3.75rem; height: 3.75rem; } }
+</style>

@@ -1,0 +1,8 @@
+---
+const { yazi, href } = Astro.props as { yazi: string; href: string };
+---
+<a class="logo" href={href}>{yazi}</a>
+<style is:global>
+  .logo { display: inline-flex; align-items: center; min-height: var(--dokunma); font: 700 1.3125rem / 1 var(--font-govde); letter-spacing: 0.13em; text-decoration: none; color: var(--beyaz); white-space: nowrap; }
+  @media (min-width: 64rem) { .logo { font-size: 2rem; letter-spacing: 0.14em; color: var(--yesil-acik); } }
+</style>

@@ -1,0 +1,60 @@
+---
+import '../stiller/genel.css';
+import isGovde from '@fontsource-variable/work-sans/files/work-sans-latin-wght-normal.woff2?url';
+import isBaslik from '@fontsource/roboto/files/roboto-latin-700-normal.woff2?url';
+import { metinler, EPOSTA } from '../icerik/metinler';
+import { adres, digerDil, sayfa, type Dil, type SayfaAdi } from '../icerik/yollar';
+import UstMenu from '../bilesenler/UstMenu.astro';
+import AltBilgi from '../bilesenler/AltBilgi.astro';
+
+interface Props { dil: Dil; etkin: SayfaAdi; baslik: string; aciklama: string; digerAdres?: string; veri?: object[]; indeksleme?: boolean }
+const { dil, etkin, baslik, aciklama, digerAdres = sayfa(etkin, digerDil(dil)), veri = [], indeksleme = true } = Astro.props;
+const m = metinler[dil];
+const tam = (yol: string) => new URL(yol, Astro.site).href;
+const burasi = tam(Astro.url.pathname);
+const oteki = tam(digerAdres);
+const paylasim = tam(adres(`paylasim-${dil}.jpg`));
+const kurum = { '@context': 'https://schema.org', '@type': 'Organization', name: m.siteAdi, url: tam(sayfa('anasayfa', dil)), logo: tam(adres('simge-512.png')), email: EPOSTA, description: m.altbilgi.tanim };
+---
+<!doctype html>
+<html lang={dil}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{baslik}</title>
+    <meta name="description" content={aciklama} />
+    {!indeksleme && <meta name="robots" content="noindex" />}
+    {indeksleme && <>
+      <link rel="canonical" href={burasi} />
+      <link rel="alternate" hreflang={dil} href={burasi} />
+      <link rel="alternate" hreflang={digerDil(dil)} href={oteki} />
+      <link rel="alternate" hreflang="x-default" href={dil === 'tr' ? burasi : oteki} />
+    </>}
+    <meta name="theme-color" content="#465664" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={m.siteAdi} />
+    <meta property="og:title" content={baslik} />
+    <meta property="og:description" content={aciklama} />
+    <meta property="og:url" content={burasi} />
+    <meta property="og:image" content={paylasim} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={m.altbilgi.tanim} />
+    <meta property="og:locale" content={dil === 'tr' ? 'tr_TR' : 'en_US'} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href={adres('simge.svg')} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={adres('simge-180.png')} />
+    <link rel="preload" href={isGovde} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={isBaslik} as="font" type="font/woff2" crossorigin />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+    {[kurum, ...veri].map((v) => <script is:inline type="application/ld+json" set:html={JSON.stringify(v).replace(/</g, '\\u003c')} />)}
+  </head>
+  <body>
+    <a class="atla" href="#icerik">{m.atla}</a>
+    <UstMenu dil={dil} etkin={etkin} digerAdres={digerAdres} />
+    <main id="icerik" tabindex="-1"><slot /></main>
+    <AltBilgi dil={dil} />
+    <script>import '../betikler/genel';</script>
+  </body>
+</html>
+<style is:global>main:focus { outline: none; }</style>

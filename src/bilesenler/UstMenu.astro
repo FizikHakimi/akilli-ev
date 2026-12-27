@@ -1,0 +1,86 @@
+---
+import { metinler } from '../icerik/metinler';
+import { sayfa, type Dil, type SayfaAdi } from '../icerik/yollar';
+import Logo from './Logo.astro';
+interface Props { dil: Dil; etkin: SayfaAdi; digerAdres: string }
+const { dil, etkin, digerAdres } = Astro.props;
+const m = metinler[dil];
+const baglar = (['anasayfa', 'odalar', 'urunler'] as const).map((ad) => ({ ad, yazi: m.menu[ad], href: sayfa(ad, dil) }));
+const simdi = (ad: SayfaAdi) => (etkin === ad ? 'page' : undefined);
+---
+<header class="ust">
+  <div class="kap ust-ic">
+    <Logo yazi={m.logo} href={sayfa('anasayfa', dil)} />
+    <button class="hamburger" type="button" aria-expanded="false" aria-controls="menu" aria-label={m.menu.ac} data-ac={m.menu.ac} data-kapat={m.menu.kapat}>
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="menu" class="menu" aria-label={m.menu.ad}>
+      <ul>
+        {baglar.map((b) => <li><a class="bag" href={b.href} aria-current={simdi(b.ad)}>{b.yazi}</a></li>)}
+        <li><a class="bag dil" href={digerAdres} hreflang={dil === 'tr' ? 'en' : 'tr'} lang={dil === 'tr' ? 'en' : 'tr'} aria-label={`${m.menu.dil}: ${m.menu.dilUzun}`} data-dil>{m.menu.dil}</a></li>
+        <li><a class="buton menu-buton" href={sayfa('iletisim', dil)} aria-current={simdi('iletisim')}>{m.menu.iletisim}</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<style>
+  .ust { position: absolute; z-index: 20; inset: 0 0 auto; border-bottom: 2px solid var(--yesil); }
+  .ust-ic { display: flex; align-items: center; justify-content: space-between; min-height: 4.5rem; }
+  .hamburger { position: relative; z-index: 2; display: grid; align-content: center; justify-items: center; gap: 6px; width: 3rem; height: 3rem; margin-right: -0.6rem; padding: 0; border: 0; background: none; }
+  .hamburger span { width: 28px; height: 3px; background: var(--beyaz); transition: transform var(--hizli) var(--egri), opacity var(--hizli); }
+  .hamburger[aria-expanded='true'] span:nth-child(1) { transform: translateY(9px) rotate(45deg); }
+  .hamburger[aria-expanded='true'] span:nth-child(2) { opacity: 0; }
+  .hamburger[aria-expanded='true'] span:nth-child(3) { transform: translateY(-9px) rotate(-45deg); }
+  .hamburger:focus-visible, .bag:focus-visible { outline-color: var(--beyaz); box-shadow: 0 0 0 6px var(--baslik); }
+
+  .menu { position: fixed; inset: 0; padding: 6.5rem var(--kenar) var(--b6); background: var(--arduvaz); overflow-y: auto; }
+  .menu ul { display: grid; gap: var(--b2); }
+  .bag { position: relative; display: flex; align-items: center; min-height: 3.5rem; font-size: 1.5rem; font-weight: 600; text-decoration: none; color: var(--beyaz); }
+  .bag::after { content: ''; position: absolute; left: 0; bottom: 6px; width: 2.5rem; height: 3px; background: var(--yesil); transform: scaleX(0); transform-origin: left; transition: transform var(--hizli) var(--egri); }
+  .bag:hover::after, .bag[aria-current]::after { transform: scaleX(1); }
+  .menu-buton { width: 100%; margin-top: var(--b4); }
+  .menu-buton[aria-current] { background: var(--yesil-basili); }
+  :global(.logo) { position: relative; z-index: 2; }
+
+  @media (max-width: 63.99rem) {
+    :global(.js) .menu { visibility: hidden; opacity: 0; transform: translateY(-12px); transition: opacity var(--hizli), transform var(--hizli) var(--egri), visibility 0s var(--hizli); }
+    :global(.js) .menu.acik { visibility: visible; opacity: 1; transform: none; transition-delay: 0s; }
+    :global(html:not(.js)) .menu { position: static; padding: 0; background: none; }
+    :global(html:not(.js)) .ust-ic { flex-wrap: wrap; background: var(--arduvaz); }
+    :global(html:not(.js)) .hamburger { display: none; }
+  }
+  @media (min-width: 64rem) {
+    .ust { border: 0; padding-top: 2.375rem; }
+    .hamburger { display: none; }
+    .menu { position: static; padding: 0; background: none; overflow: visible; }
+    .menu ul { display: flex; align-items: center; gap: clamp(1.25rem, 3vw, 3.25rem); }
+    .bag { min-height: var(--dokunma); font-size: 1rem; }
+    .bag::after { width: 100%; bottom: 4px; }
+    .dil { min-width: var(--dokunma); justify-content: center; }
+    .menu-buton { width: auto; min-width: 11.25rem; margin: 0; padding-inline: var(--b5); }
+  }
+</style>
+<script>
+  const dugme = document.querySelector<HTMLButtonElement>('.hamburger')!;
+  const menu = document.getElementById('menu')!;
+  const genis = matchMedia('(min-width: 64rem)');
+  const ayarla = (acik: boolean) => {
+    dugme.setAttribute('aria-expanded', String(acik));
+    dugme.setAttribute('aria-label', acik ? dugme.dataset.kapat! : dugme.dataset.ac!);
+    menu.classList.toggle('acik', acik);
+    document.body.style.overflow = acik ? 'hidden' : '';
+    // Menü açıkken klavye odağı arkadaki sayfaya kaçmasın
+    document.querySelectorAll<HTMLElement>('main, footer').forEach((e) => (e.inert = acik));
+  };
+  dugme.addEventListener('click', () => ayarla(dugme.getAttribute('aria-expanded') !== 'true'));
+  addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && menu.classList.contains('acik')) { ayarla(false); dugme.focus(); }
+  });
+  genis.addEventListener('change', () => ayarla(false));
+  // Dil değişince sayfadaki yer (#bölüm) korunur
+  document.querySelector<HTMLAnchorElement>('[data-dil]')!.addEventListener('click', (e) => {
+    const a = e.currentTarget as HTMLAnchorElement;
+    a.hash = location.hash;
+    try { sessionStorage.setItem('kaydir', String(scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight))); } catch {}
+  });
+</script>
