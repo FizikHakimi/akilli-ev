@@ -8,8 +8,10 @@ import Simge from './Simge.astro';
   <button type="button" data-yon="1" aria-label={sonraki} aria-controls={kontrol}><Simge ad="sag" /></button>
 </div>
 <style>
-  .oklar { display: flex; gap: var(--b3); }
-  button { display: grid; place-items: center; width: var(--dokunma); height: var(--dokunma); padding: 0; border: 0; background: rgb(241 243 240 / 0.94); color: var(--yesil-koyu); transition: background var(--hizli), color var(--hizli); }
+  .oklar { display: flex; gap: var(--b2); }
+  button { display: grid; place-items: center; width: var(--dokunma); height: var(--dokunma); padding: 0; border: 0; border-radius: var(--kose-hap); background: rgb(241 243 240 / 0.92); color: var(--yesil-basili); box-shadow: inset 0 1px 1px #fff, 0 6px 16px rgb(24 34 43 / 0.25); transition: background var(--hizli), color var(--hizli), transform var(--hizli) var(--egri); }
   button:hover { background: var(--yesil-koyu); color: var(--beyaz); }
-  @media (min-width: 60rem) { .oklar { gap: var(--b4); } button { width: 3.75rem; height: 3.75rem; } }
+  button:active { transform: scale(0.92); }
+  button:focus-visible { outline-color: var(--beyaz); outline-offset: 2px; box-shadow: 0 0 0 7px var(--baslik); }
+  @media (min-width: 60rem) { button { width: 3.75rem; height: 3.75rem; } }
 </style>

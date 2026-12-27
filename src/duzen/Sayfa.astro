@@ -54,7 +54,7 @@ const kurum = { '@context': 'https://schema.org', '@type': 'Organization', name:
     <UstMenu dil={dil} etkin={etkin} digerAdres={digerAdres} />
     <main id="icerik" tabindex="-1"><slot /></main>
     <AltBilgi dil={dil} />
-    <script>import '../betikler/genel';</script>
+    <script>import '../betikler/genel'; import '../betikler/cam';</script>
   </body>
 </html>
 <style is:global>main:focus { outline: none; }</style>
