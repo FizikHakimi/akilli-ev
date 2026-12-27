@@ -25,10 +25,10 @@ AddType font/woff2 .woff2
   },
 };
 
-// Yayın adresi ortam değişkeninden gelir; aynı kod hem kendi sunucumda
+// Yayın adresi ortam değişkeniyle değiştirilebilir; aynı kod hem kendi sunucumda
 // hem GitHub Pages altındaki bir klasörde çalışır.
 export default defineConfig({
-  site: process.env.SITE ?? 'https://ornek.invalid',
+  site: process.env.SITE ?? 'https://akilliev.emrecanacik.com.tr',
   base: kok,
   trailingSlash: 'always',
   build: { inlineStylesheets: 'always' },

@@ -2,7 +2,7 @@
 
 Işık, ısı ve güvenlik cihazlarını oda oda tanıtan, Türkçe ve İngilizce tanıtım sitesi. Akdeniz Üniversitesi **MBIL 113 Web Tasarımının Temelleri** dersi final projesi.
 
-**Canlı site:** yayına alınınca eklenecek
+**Canlı site:** https://akilliev.emrecanacik.com.tr
 
 ## Sayfalar
 
@@ -17,6 +17,8 @@ Işık, ısı ve güvenlik cihazlarını oda oda tanıtan, Türkçe ve İngilizc
 ## Teknolojiler
 
 - [Astro](https://astro.build) (statik HTML üretir), TypeScript, düz CSS
+- Cam efekti: CSS `backdrop-filter` ve SVG kırılma filtresi, elle yazıldı (`src/betikler/cam.ts`)
+- Değişen salon ışığı: tek fotoğraftan `araclar/isik.py` ile üretilen katmanlar
 - Work Sans ve Roboto, siteyle birlikte sunulur (Fontsource)
 - Görseller derlemede WebP'ye çevrilir ve ekran boyuna göre seçilir
 
@@ -45,9 +47,9 @@ SITE=https://kullanici.github.io BASE=/repo-adi/ npm run build
 - `src/bilesenler/`: üst menü, alt bilgi, buton, kart gibi parçalar
 - `src/sayfalar/`: sayfa gövdeleri. TR ve EN aynı gövdeyi kullanır
 - `src/pages/`: adresler
-- `src/betikler/`: menü, kaydırıcı, süzgeç ve form kodu
+- `src/betikler/`: menü, kaydırıcı, süzgeç, ışık kumandası, cam ve form kodu
 
 ## Kaynaklar
 
-- Arayüz tasarımı: [Free Furniture Responsive Landing Page](https://www.figma.com/community/file/1377644520349162373/free-furniture-responsive-landing-page), Huma Studio, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Konu akıllı eve uyarlandı; iç sayfalar aynı parçalarla genişletildi.
+- Arayüz tasarımı: [Free Furniture Responsive Landing Page](https://www.figma.com/community/file/1377644520349162373/free-furniture-responsive-landing-page), Huma Studio, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Konu akıllı eve uyarlandı, yüzeylere cam efekti eklendi; iç sayfalar aynı parçalarla genişletildi.
 - Fotoğraflar: [Pexels](https://www.pexels.com/license/)
