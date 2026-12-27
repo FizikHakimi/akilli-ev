@@ -33,3 +33,13 @@
     @keyframes derin { from { transform: scale(1.12) translateY(-3.5%); } to { transform: scale(1.12) translateY(3.5%); } }
   }
 }
+
+/* Kaydırma çubuğu (perde, lamba, LED) */
+.ayar { appearance: none; display: block; width: 100%; height: var(--dokunma); margin: -0.35rem 0 -0.45rem; background: none; cursor: pointer; touch-action: pan-y; --dolu: linear-gradient(90deg, #ffc27a, #fff1d6); }
+.ayar[data-ayar='perde'] { --dolu: linear-gradient(90deg, #8fc7ff, #eaf5ff); }
+.ayar[data-ayar='led'] { --dolu: linear-gradient(90deg, var(--ekran-renk, rgb(92 204 107)), #fff); }
+.ayar::-webkit-slider-runnable-track { height: 8px; border-radius: 8px; background: var(--dolu) 0 / var(--v, 100%) 100% no-repeat, rgb(255 255 255 / 0.25); }
+.ayar::-moz-range-track { height: 8px; border-radius: 8px; background: var(--dolu) 0 / var(--v, 100%) 100% no-repeat, rgb(255 255 255 / 0.25); }
+.ayar::-webkit-slider-thumb { appearance: none; width: 26px; height: 26px; margin-top: -9px; border-radius: 50%; border: 0; background: #fff; box-shadow: 0 2px 8px rgb(0 0 0 / 0.35), 0 0 0 5px rgb(255 224 180 / calc(var(--p, 1) * 0.3)); }
+.ayar::-moz-range-thumb { width: 26px; height: 26px; border-radius: 50%; border: 0; background: #fff; box-shadow: 0 2px 8px rgb(0 0 0 / 0.35); }
+.ayar:focus-visible { outline: 3px solid var(--beyaz); outline-offset: -4px; border-radius: 1rem; box-shadow: none; }

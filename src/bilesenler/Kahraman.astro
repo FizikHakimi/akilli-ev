@@ -5,6 +5,7 @@ import { sayfa, type Dil } from '../icerik/yollar';
 import Buton from './Buton.astro';
 import Isikli from './Isikli.astro';
 import IsikPaneli from './IsikPaneli.astro';
+import Telefon from './Telefon.astro';
 const { dil } = Astro.props as { dil: Dil };
 const k = metinler[dil].kahraman;
 ---
@@ -18,12 +19,13 @@ const k = metinler[dil].kahraman;
       <p class="metin">{k.metin}</p>
       <Buton href={sayfa('urunler', dil)}>{k.buton}</Buton>
     </div>
-    <div class="panel-yeri"><IsikPaneli dil={dil} /></div>
+    <div class="panel-yeri"><IsikPaneli dil={dil} telefonlu /></div>
+    <div class="telefon-yeri"><Telefon dil={dil} /></div>
   </div>
 </section>
 <style>
   .kahraman { position: relative; display: grid; overflow: clip; background: radial-gradient(60% 22rem at 95% 78%, #8a5a34, transparent), radial-gradient(70% 20rem at 0% 82%, #1d5f7c, transparent), #26303a; }
-  .kahraman > :global(.isikli) { position: absolute; inset: 0 0 auto; height: 31.5rem; --ox: 100%; --oy: 50%; }
+  .kahraman > :global(.isikli) { position: absolute; inset: 0 0 auto; height: 31.5rem; --ox: 1; --oy: 0.5; }
   .kahraman > :global(.isikli) { -webkit-mask: linear-gradient(#000 82%, transparent); mask: linear-gradient(#000 82%, transparent); background: none; }
   .kahraman > :global(.isikli)::after { content: ''; position: absolute; inset: 0; background: var(--perde); opacity: 0.55; }
   .ic { position: relative; display: grid; grid-template-rows: 30rem auto; padding-block: 0 1.25rem; }
@@ -36,15 +38,18 @@ const k = metinler[dil].kahraman;
   h1 em { font-style: normal; color: var(--yesil-acik); }
   h1 span { display: block; }
   .metin { max-width: 23rem; margin-block: var(--b4) var(--b5); color: var(--arduvaz-yazi); }
+  .telefon-yeri { position: absolute; z-index: 6; top: 17rem; left: 50%; transform: translateX(-50%); pointer-events: none; }
+  .telefon-yeri > :global(*) { pointer-events: auto; }
   @media (min-width: 40rem) and (max-width: 59.99rem) { .panel-yeri { justify-self: end; width: 24rem; } }
 
   @media (min-width: 60rem) {
     .kahraman { min-height: clamp(42rem, 56.7vw, 54rem); }
-    .kahraman > :global(.isikli) { inset: 0; height: auto; --oy: 38%; -webkit-mask: none; mask: none; }
+    .kahraman > :global(.isikli) { inset: 0; height: auto; --oy: 0.3; -webkit-mask: none; mask: none; }
     .kahraman > :global(.isikli)::after { opacity: 1; background: linear-gradient(90deg, rgb(24 32 40 / 0.55) 34%, rgb(24 32 40 / 0.3) 46%, transparent 62%), linear-gradient(transparent 62%, rgb(24 32 40 / 0.45)); }
     .blok { inset: 1rem auto 1rem 1rem; width: calc(35.4% - 1rem); border-radius: 2.75rem; }
     .ic { position: static; grid-template-rows: 1fr; padding-block: 0; }
     .yazi { grid-row: 1; position: relative; align-self: start; padding: clamp(10.5rem, 14.9vw, 13.4rem) 0 4rem; }
+    .telefon-yeri { top: 7rem; left: auto; right: max(var(--kenar), calc((100% - var(--kap)) / 2)); transform: none; }
     .panel-yeri { position: absolute; right: max(var(--kenar), calc((100% - var(--kap)) / 2)); bottom: 1.9rem; margin: 0; }
     .ust-yazi { text-transform: uppercase; letter-spacing: 0.06em; }
     .ust-yazi::after { width: 6.9rem; margin-left: var(--b3); }
@@ -52,4 +57,5 @@ const k = metinler[dil].kahraman;
     h1 em { text-shadow: none; }
     .metin { width: min(23rem, 28vw); margin-block: 1.75rem 2.25rem; }
   }
+  @media (min-width: 80rem) { .kahraman { min-height: clamp(50rem, 56.7vw, 56rem); } .telefon-yeri { top: 7.4rem; right: auto; left: max(43.9%, 35.5rem); } }
 </style>

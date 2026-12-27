@@ -1,5 +1,5 @@
 ---
-interface Props { ad: 'sol' | 'sag' | 'sepet' | 'tamam' | 'sabah' | 'aksam' | 'film' | 'gece' | 'arti'; boy?: number }
+interface Props { ad: 'sol' | 'sag' | 'sepet' | 'tamam' | 'sabah' | 'aksam' | 'film' | 'gece' | 'arti' | 'oynat' | 'dur' | 'telefon' | 'stor' | 'led'; boy?: number }
 const { ad, boy = 20 } = Astro.props;
 const cizim = {
   sol: '<path d="m14.5 5-7 7 7 7"/>',
@@ -11,6 +11,11 @@ const cizim = {
   film: '<rect x="3.5" y="5.5" width="17" height="11.5" rx="2"/><path d="M8.5 20.5h7M10.5 9v4.6l3.8-2.3z"/>',
   gece: '<path d="M19.5 14.2A8 8 0 0 1 9.8 4.5a8 8 0 1 0 9.7 9.7z"/>',
   arti: '<path d="M12 6v12M6 12h12"/>',
+  oynat: '<path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/>',
+  dur: '<path d="M8.5 6v12M15.5 6v12" stroke-width="3.4"/>',
+  telefon: '<rect x="7" y="3" width="10" height="18" rx="2.6"/><path d="M11 17.8h2"/>',
+  stor: '<path d="M4 4h16M6 4v11.5h12V4M12 15.5V20"/>',
+  led: '<path d="M4 8.5h16M7 12.5v2M12 12.5V17M17 12.5v2"/>',
 }[ad];
 ---
 <svg width={boy} height={boy} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={cizim} />

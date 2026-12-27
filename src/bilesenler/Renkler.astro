@@ -1,0 +1,19 @@
+---
+import { metinler } from '../icerik/metinler';
+import type { Dil } from '../icerik/yollar';
+const { dil, ad } = Astro.props as { dil: Dil; ad: string };
+const m = metinler[dil].isik;
+const renkler = [['yesil', '92 204 107'], ['kehribar', '255 150 60'], ['mavi', '70 120 255'], ['mor', '170 90 255'], ['pembe', '255 90 150']] as const;
+---
+<fieldset class="renkler"><legend class="gizli">{m.renk}</legend>
+  {renkler.map(([r, v], i) => <label><input type="radio" name={`${ad}-renk`} value={v} checked={i === 0} aria-label={m[r]} data-renk /><span style={`--r:rgb(${v})`}></span></label>)}
+</fieldset>
+<style>
+  .renkler { display: flex; justify-content: space-between; }
+  label { position: relative; width: var(--dokunma); height: var(--dokunma); }
+  input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  span { position: absolute; inset: 9px; border-radius: 50%; background: radial-gradient(circle at 32% 28%, #fff, transparent 42%), var(--r); transition: transform var(--hizli) var(--egri); }
+  input:checked + span { outline: 2px solid var(--beyaz); outline-offset: 3px; }
+  input:focus-visible + span { outline: 4px solid var(--beyaz); outline-offset: 3px; }
+  label:hover span { transform: scale(1.12); }
+</style>

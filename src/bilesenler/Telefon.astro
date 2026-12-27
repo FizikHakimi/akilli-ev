@@ -1,0 +1,74 @@
+---
+// Salonun içindeki telefon: evin uygulaması. Her denetim arkadaki fotoğrafı gerçekten değiştirir.
+import { metinler } from '../icerik/metinler';
+import type { Dil } from '../icerik/yollar';
+import Simge from './Simge.astro';
+import Sahneler from './Sahneler.astro';
+import Renkler from './Renkler.astro';
+const { dil } = Astro.props as { dil: Dil };
+const m = metinler[dil].isik;
+const bolgeler = [['t', m.tavan], ['k', m.koltuk], ['p', m.perdeUstu]] as const;
+---
+<div class="telefon" id="telefon" role="group" aria-label={m.telefonAd} tabindex="-1" data-telefon>
+  <div class="govde">
+    <div class="ekran">
+      <div class="durum"><time>21:30</time><span class="ada" aria-hidden="true"><span data-ileti></span></span><span class="pil" aria-hidden="true"></span></div>
+      <button class="kapat" type="button" data-telefon-kapat aria-label={m.telefonKapat}><Simge ad="arti" boy={20} /></button>
+      <p class="ad">{m.salon}<small>{m.salonAlt}</small></p>
+      <Sahneler dil={dil} ad="telefon" />
+      <label class="satir"><span><Simge ad="stor" /> {m.perde} <b data-yuzde>%0</b></span><input class="ayar" type="range" min="0" max="100" value="0" style="--v:0%" data-ayar="perde" /></label>
+      <label class="satir"><span><Simge ad="aksam" /> {m.lamba} <b data-yuzde>%100</b></span><input class="ayar sicak" type="range" min="0" max="100" value="100" data-ayar="lamba" /></label>
+      <div class="satir led">
+        <label><span><Simge ad="led" /> {m.led} <b data-yuzde>%42</b></span><input class="ayar renkli" type="range" min="0" max="100" value="42" style="--v:42%" data-ayar="led" /></label>
+        <Renkler dil={dil} ad="telefon" />
+        <div class="cipler">{bolgeler.map(([b, ad]) => <button type="button" data-bolge={b} data-ad={`LED, ${ad}`} data-acik={m.acik} data-kapali={m.kapali} aria-pressed={b === 'p' ? 'false' : 'true'}>{ad}</button>)}</div>
+      </div>
+      <div class="cipler alt"><button type="button" data-spot aria-pressed="true">{m.spot}</button><button type="button" class="akis" data-akis aria-pressed="false">{m.akis}</button></div>
+    </div>
+  </div>
+</div>
+<style>
+  .telefon { perspective: 1400px; width: 18.25rem; }
+  .telefon:focus { outline: none; }
+  .govde { padding: 0.55rem; border-radius: 3rem; background: linear-gradient(135deg, #8b95a0, #2b333b 18%, #14191e 50%, #3a444e 82%, #a3adb7); box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / 0.25), inset 0 0 6px 2px rgb(0 0 0 / 0.6), 0 40px 70px -20px rgb(0 0 0 / 0.65), 0 10px 26px rgb(0 0 0 / 0.35); }
+  .ekran { position: relative; overflow: hidden; display: grid; gap: 0.5rem; padding: 0.7rem 0.75rem 0.85rem; border-radius: 2.5rem; background: radial-gradient(14rem 11rem at 85% 0%, color-mix(in srgb, var(--ekran-renk, rgb(92 204 107)) 36%, transparent), transparent), radial-gradient(12rem 12rem at 0% 100%, rgb(70 120 255 / 0.2), transparent), #1d262e; color: var(--beyaz); }
+  .ekran::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: linear-gradient(118deg, rgb(255 255 255 / 0.12), transparent 26%); }
+  .durum { position: relative; display: flex; align-items: center; justify-content: space-between; height: 1.75rem; padding-inline: 0.75rem; font-size: 0.875rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .ada { position: absolute; z-index: 3; left: 50%; top: 0; display: grid; place-items: center; width: 5rem; height: 1.65rem; margin-left: 0; padding-inline: 0.8rem; overflow: hidden; border-radius: 1.3rem; background: #05070a; transform: translateX(-50%); transition: width 520ms cubic-bezier(0.3, 1.3, 0.5, 1), height 520ms cubic-bezier(0.3, 1.3, 0.5, 1); }
+  .ada span { font-size: 0.8125rem; font-weight: 600; line-height: 1.3; text-align: center; opacity: 0; transition: opacity 260ms; }
+  .ada.acik { width: 15rem; height: 3.1rem; }
+  .ada.acik span { opacity: 1; transition-delay: 220ms; }
+  .pil { width: 1.5rem; height: 0.7rem; border-radius: 3px; border: 1.5px solid #fff; background: linear-gradient(90deg, #fff 74%, transparent 74%); background-clip: content-box; padding: 1px; }
+  .kapat { position: absolute; z-index: 2; right: 0.6rem; top: 2.6rem; display: grid; place-items: center; width: var(--dokunma); height: var(--dokunma); padding: 0; border: 0; border-radius: 50%; background: rgb(255 255 255 / 0.14); color: var(--beyaz); transform: rotate(45deg); }
+  .ad { padding: 0.75rem 0.5rem 0; font: 700 1.5rem / 1.2 var(--font-baslik); }
+  .ad small { display: block; font: 500 0.875rem / 1.3 var(--font-govde); color: #c9d2d9; }
+  .satir { display: block; padding: 0.55rem 0.8rem 0.15rem; border-radius: 1.3rem; background: rgb(255 255 255 / 0.1); box-shadow: inset 0 1px 1px rgb(255 255 255 / 0.22); }
+  .satir span:not(.satir :global(.renkler span)) { display: flex; align-items: center; gap: 0.5rem; font-size: 0.9375rem; font-weight: 600; line-height: 1.3; }
+  .led { display: grid; gap: 0.1rem; padding-bottom: 0.55rem; }
+  .led > label { display: block; }
+  b { margin-left: auto; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .cipler { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.35rem; margin-top: 0.15rem; }
+  .alt { grid-template-columns: 1fr 1fr; margin: 0; }
+  .cipler button { min-height: var(--dokunma); padding: 0 0.25rem; border: 0; border-radius: 1rem; background: rgb(255 255 255 / 0.1); font-size: 0.875rem; font-weight: 600; color: var(--beyaz); transition: background var(--hizli), color var(--hizli), transform var(--hizli); }
+  .cipler button:active { transform: scale(0.95); }
+  .cipler button[aria-pressed='true'] { background: var(--nane); color: #1d3a22; }
+  .akis[aria-pressed='true'] { background: linear-gradient(90deg, #b7efbd, #b9dcff, #e2c4ff, #ffd0b5) !important; }
+  .telefon button:focus-visible, .telefon :global(input:focus-visible) { outline-color: var(--beyaz); box-shadow: none; }
+  .telefon button:focus-visible { outline: 3px solid var(--beyaz); outline-offset: 1px; }
+  @media (prefers-reduced-motion: reduce) { .akis { display: none; } .alt { grid-template-columns: 1fr; } }
+  /* Bildirim gelince telefon hafifçe titrer */
+  .ekran:has(.ada.acik) { animation: titre 420ms ease-out; }
+  @keyframes titre { 25% { transform: translateX(-3px); } 50% { transform: translateX(3px); } 75% { transform: translateX(-1.5px); } }
+  :global(html:not(.js)) .telefon { display: none; }
+
+  @media (max-width: 79.99rem) {
+    .telefon { visibility: hidden; opacity: 0; transform: translateY(6rem) scale(0.94); transition: opacity 300ms, transform 620ms cubic-bezier(0.25, 1.2, 0.4, 1), visibility 0s 300ms; }
+    .telefon.acik { visibility: visible; opacity: 1; transform: none; transition-delay: 0s; }
+  }
+  @media (min-width: 80rem) {
+    .kapat { display: none; }
+    .govde { transform: rotateY(-11deg) rotateX(3deg); transition: transform 700ms var(--egri), box-shadow 700ms; animation: gel 1300ms 250ms cubic-bezier(0.2, 1.1, 0.35, 1) backwards; }
+    .telefon:hover .govde, .telefon:focus-within .govde { transform: none; }
+    @keyframes gel { from { translate: 0 9rem; rotate: 7deg; opacity: 0; } }
+  }
+</style>

@@ -124,7 +124,7 @@ koltuk=np.exp(-np.maximum(440-Y,0)/95)*np.clip((452-Y)/10,0,1)*np.clip((X-545)/5
 koltuk+=.40*np.exp(-np.maximum(Y-600,0)/34)*np.clip((Y-597)/6,0,1)*np.clip((X-510)/60,0,1)*np.clip((1085-X)/60,0,1)*np.clip(R.mean(2)*4,0,1)
 bt,dt,ut=cizgi_uz((224,1),(649,173)); bt2,dt2,ut2=cizgi_uz((741,139),(966,126)); tt=np.clip(im.mean(2)*1.5,0,1)
 tavan=np.exp(-dt/62)*ut*.8*tt+np.exp(-dt/11)*(1-ut)*.35+bt
-tavan=np.maximum(tavan,np.exp(-dt2/58)*ut2*.8*tt+np.exp(-dt2/60)*(1-ut2)*.7*y0*np.clip((X-738)/5,0,1)+bt2)
+tavan=np.maximum(tavan,np.exp(-dt2/58)*ut2*.8*tt+np.exp(-dt2/60)*(1-ut2)*.38*y0*np.clip((X-738)/5,0,1)+bt2)
 bp,dp,up=cizgi_uz((968,125),(1187,45)); kd=np.clip(R.mean(2)*3.4,0,1)
 perdel=np.exp(-dp/135)*(1-up)*kd*np.clip((X-960)/12,0,1)+np.exp(-dp/26)*up*.7*tt+bp*.9
 if __name__=='__main__':

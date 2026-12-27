@@ -1,55 +1,49 @@
 ---
-// Cam kumanda: sahne, lamba parlaklığı, şerit rengi. Tasarımdaki iki ok sahneler arasında gezer.
+// Cam kumanda. Ana sayfada sahneler, "günü oynat" ve telefon düğmesi vardır; ayrıntılı ayarlar
+// telefondadır. Telefonsuz yerde (Odalar sayfası) lamba ve renk ayarı kumandanın içindedir.
 import { metinler } from '../icerik/metinler';
 import type { Dil } from '../icerik/yollar';
 import Simge from './Simge.astro';
 import Oklar from './Oklar.astro';
-const { dil } = Astro.props as { dil: Dil };
+import Sahneler from './Sahneler.astro';
+import Renkler from './Renkler.astro';
+const { dil, telefonlu = false } = Astro.props as { dil: Dil; telefonlu?: boolean };
 const m = metinler[dil].isik;
-const renkler = [['yesil', '92 204 107'], ['kehribar', '255 150 60'], ['mavi', '70 140 255'], ['pembe', '255 90 150']] as const;
 ---
-<div class="panel cam cam-koyu isilti" role="group" aria-label={m.ad} data-kumanda data-kir="95" data-bulanik="3.5">
-  <fieldset class="sahneler"><legend class="gizli">{m.sahne}</legend>
-    <span class="mercek" aria-hidden="true"></span>
-    {(['sabah', 'aksam', 'film', 'gece'] as const).map((s) => <label><input type="radio" name="isik-sahne" value={s} checked={s === 'aksam'} /><span><Simge ad={s} boy={22} />{m[s]}</span></label>)}
-  </fieldset>
-  <label class="kisici"><span>{m.lamba} <b data-yuzde>%100</b></span><input type="range" min="0" max="100" value="100" data-lamba /></label>
-  <fieldset class="renkler"><legend class="gizli">{m.renk}</legend>
-    {renkler.map(([ad, r], i) => <label><input type="radio" name="isik-renk" value={r} checked={i === 0} aria-label={m[ad]} /><span style={`--r:rgb(${r})`}></span></label>)}
-  </fieldset>
+<div class:list={['panel cam cam-koyu isilti', telefonlu && 'telefonlu']} role="group" aria-label={m.ad} data-kir="95" data-bulanik="3.5">
+  <Sahneler dil={dil} ad="kumanda" />
+  {telefonlu ? <>
+    <button class="hap oynat" type="button" data-oynat aria-pressed="false"><Simge ad="oynat" boy={18} /><Simge ad="dur" boy={18} />{m.oynat}</button>
+    <button class="hap tel" type="button" data-telefon-ac aria-expanded="false" aria-controls="telefon"><Simge ad="telefon" boy={18} />{m.telefon}</button>
+  </> : <>
+    <label class="kisici"><span>{m.lamba} <b data-yuzde>%100</b></span><input class="ayar" type="range" min="0" max="100" value="100" data-ayar="lamba" /></label>
+    <div class="renk-yeri"><Renkler dil={dil} ad="kumanda" /></div>
+  </>}
   <Oklar onceki={m.onceki} sonraki={m.sonraki} />
   <p class="gizli" aria-live="polite" data-durum></p>
 </div>
 <style>
   .panel { background: linear-gradient(160deg, rgb(255 255 255 / 0.1), transparent 45%), rgb(42 52 62 / 0.56); display: grid; grid-template-columns: 1fr auto; align-items: center; gap: var(--b2) var(--b3); padding: 0.6rem; border-radius: 1.75rem; }
-  .sahneler { position: relative; grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, 1fr); }
-  .mercek { position: absolute; inset: 0 auto 0 0; width: 25%; border-radius: 1.25rem; background: rgb(255 255 255 / 0.17); box-shadow: inset 0 1px 1px rgb(255 255 255 / 0.6), inset 0 -6px 12px -8px rgb(255 255 255 / 0.6), 0 6px 14px rgb(0 0 0 / 0.2); transform: translateX(calc(var(--sira, 1) * 100%)); transition: transform 520ms cubic-bezier(0.3, 1.35, 0.5, 1); }
-  label { position: relative; display: block; }
-  input[type='radio'] { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
-  .sahneler label span { display: grid; justify-items: center; gap: 2px; min-width: 0; padding: 0.5rem 0.15rem; font-size: var(--yazi-kucuk); font-weight: 600; line-height: 1.3; color: var(--beyaz); }
-  input[type='radio']:focus-visible + span { outline: 3px solid var(--beyaz); outline-offset: -2px; border-radius: 1.25rem; }
-  .kisici { padding-left: 0.6rem; }
+  .panel > :global(.sahneler) { grid-column: 1 / -1; }
+  .telefonlu { grid-template-columns: 1fr 1fr auto; gap: var(--b2); }
+  .hap { display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem; min-height: var(--dokunma); padding: 0 0.7rem; border: 0; border-radius: var(--kose-hap); background: rgb(255 255 255 / 0.16); box-shadow: inset 0 1px 1px rgb(255 255 255 / 0.45), inset 0 -6px 10px -7px rgb(255 255 255 / 0.5); font-size: 0.9375rem; font-weight: 600; color: var(--beyaz); white-space: nowrap; transition: background var(--hizli); }
+  .hap:hover { background: rgb(255 255 255 / 0.28); }
+  .hap:focus-visible { outline: 3px solid var(--beyaz); outline-offset: 2px; box-shadow: none; }
+  .oynat[aria-pressed='true'] { background: var(--yesil-koyu); }
+  .oynat :global(svg:nth-of-type(2)), .oynat[aria-pressed='true'] :global(svg:nth-of-type(1)) { display: none; }
+  .oynat[aria-pressed='true'] :global(svg:nth-of-type(2)) { display: block; }
+  .kisici { position: relative; display: block; padding-left: 0.6rem; }
   .kisici span { display: flex; justify-content: space-between; font-size: var(--yazi-kucuk); font-weight: 600; line-height: 1.2; color: var(--beyaz); }
   b { font-weight: 600; font-variant-numeric: tabular-nums; }
-  input[type='range'] { appearance: none; display: block; width: 100%; height: var(--dokunma); margin: -0.35rem 0 -0.6rem; background: none; cursor: pointer; touch-action: pan-y; }
-  input[type='range']::-webkit-slider-runnable-track { height: 8px; border-radius: 8px; background: linear-gradient(90deg, #ffc27a, #fff1d6) 0 / var(--v, 100%) 100% no-repeat, rgb(255 255 255 / 0.25); }
-  input[type='range']::-moz-range-track { height: 8px; border-radius: 8px; background: linear-gradient(90deg, #ffc27a, #fff1d6) 0 / var(--v, 100%) 100% no-repeat, rgb(255 255 255 / 0.25); }
-  input[type='range']::-webkit-slider-thumb { appearance: none; width: 26px; height: 26px; margin-top: -9px; border-radius: 50%; border: 0; background: #fff; box-shadow: 0 2px 8px rgb(0 0 0 / 0.35), 0 0 0 5px rgb(255 214 150 / calc(var(--p, 1) * 0.35)); }
-  input[type='range']::-moz-range-thumb { width: 26px; height: 26px; border-radius: 50%; border: 0; background: #fff; box-shadow: 0 2px 8px rgb(0 0 0 / 0.35); }
-  input[type='range']:focus-visible { outline: 3px solid var(--beyaz); outline-offset: 2px; border-radius: 1rem; box-shadow: none; }
-  .renkler { display: none; }
-  .renkler label { width: var(--dokunma); height: var(--dokunma); }
-  .renkler span { position: absolute; inset: 9px; border-radius: 50%; background: radial-gradient(circle at 32% 28%, #fff, transparent 42%), var(--r); transition: transform var(--hizli) var(--egri); }
-  .renkler input:checked + span { outline: 2px solid var(--beyaz); outline-offset: 3px; border-radius: 50%; }
-  .renkler input:focus-visible + span { outline: 4px solid var(--beyaz); outline-offset: 3px; border-radius: 50%; }
-  .renkler label:hover span { transform: scale(1.12); }
+  .renk-yeri { display: none; }
   :global(html:not(.js)) .panel { display: none; }
   @media (min-width: 60rem) {
     .panel { display: flex; gap: var(--b4); padding: 0.7rem; border-radius: 2.1rem; }
+    .telefonlu { gap: var(--b2); }
+    .hap { min-height: 3.4rem; padding-inline: 1.1rem; }
     .kisici { width: 8.5rem; padding: 0; }
-    .sahneler { min-width: 14.6rem; }
-    .mercek, .sahneler label span { border-radius: 1.4rem; }
+    .panel > :global(.sahneler) { min-width: 14.6rem; }
   }
-  @media (min-width: 80rem) { .renkler { display: flex; } }
+  @media (min-width: 80rem) { .renk-yeri { display: block; } .tel { display: none; } }
 </style>
 <script>import '../betikler/isik';</script>

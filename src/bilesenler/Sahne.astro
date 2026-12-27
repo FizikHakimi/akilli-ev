@@ -39,7 +39,7 @@ const R = 84, tur = 2 * Math.PI * R;
 </section>
 <style>
   .sahne { position: relative; margin-inline: 0.5rem; overflow: clip; border-radius: calc(var(--kose-panel) + 0.5rem); background: radial-gradient(70% 24rem at 100% 62%, #8a5a34, transparent), radial-gradient(70% 26rem at 0% 70%, #1d5f7c, transparent), #26303a; scroll-margin-top: 1rem; }
-  .sahne > :global(.isikli) { position: absolute; inset: 0 0 auto; height: 30rem; --ox: 100%; -webkit-mask: linear-gradient(#000 80%, transparent); mask: linear-gradient(#000 80%, transparent); }
+  .sahne > :global(.isikli) { position: absolute; inset: 0 0 auto; height: 30rem; --ox: 1; -webkit-mask: linear-gradient(#000 80%, transparent); mask: linear-gradient(#000 80%, transparent); }
   .ic { position: relative; display: grid; gap: var(--b3); padding: 0.75rem; }
   .bilgi { order: 2; padding: 1.6rem 1.4rem; }
   .panel-yeri { order: 1; margin-top: 19rem; }
@@ -60,7 +60,7 @@ const R = 84, tur = 2 * Math.PI * R;
   dd { font-weight: 600; color: var(--beyaz); text-align: right; }
   @media (min-width: 60rem) {
     .sahne { margin-inline: 1rem; min-height: 46rem; }
-    .sahne > :global(.isikli) { inset: 0; height: auto; -webkit-mask: none; mask: none; --ox: 50%; --oy: 46%; }
+    .sahne > :global(.isikli) { inset: 0; height: auto; -webkit-mask: none; mask: none; --ox: 0.5; --oy: 0.4; }
     .ic { --k: calc(var(--kenar) - 1rem); max-width: calc(var(--kap) + 2 * var(--k)); min-height: 46rem; padding: 2rem var(--k); gap: 0; }
     .bilgi { order: 0; width: 24rem; align-self: center; padding: 2.4rem; }
     .panel-yeri { position: absolute; right: var(--k); bottom: 2rem; margin: 0; }
