@@ -1,0 +1,29 @@
+# Akıllı Ev
+
+> Akıllı ampul, priz, kilit, kamera, duman dedektörü ve ev merkezini oda oda tanıtan iki dilli site. Akdeniz Üniversitesi Web Tasarımının Temelleri dersi final projesidir; ürünler örnektir, satış yapılmaz.
+
+## Türkçe sayfalar
+
+- [Ana Sayfa](https://akilliev.emrecanacik.com.tr/): Işığı, ısıyı, kapıyı ve kamerayı tek yerden yöneten bir düzen kurmanıza yardım ediyoruz.
+- [Odalar](https://akilliev.emrecanacik.com.tr/odalar/): Her odanın ihtiyacı ayrı. Önce ne istediğinize bakıyoruz, sonra cihaz seçiyoruz.
+- [Ürünler](https://akilliev.emrecanacik.com.tr/urunler/): Altı temel cihaz. Hepsi aynı merkeze bağlanır, istediğiniz sırayla eklenir.
+- [Akıllı Ampul](https://akilliev.emrecanacik.com.tr/urunler/akilli-ampul/): Parlaklığı ve rengi günün saatine göre değişen ampul.
+- [Akıllı Priz](https://akilliev.emrecanacik.com.tr/urunler/akilli-priz/): Takılan cihazı uzaktan açıp kapatır, harcadığı elektriği gösterir.
+- [İç Mekân Kamerası](https://akilliev.emrecanacik.com.tr/urunler/ic-mekan-kamerasi/): Evde yokken hareketi haber verir, siz gelince kendini kapatır.
+- [Akıllı Kilit](https://akilliev.emrecanacik.com.tr/urunler/akilli-kilit/): Kapıyı kart, şifre ya da telefonla açar, arkanızdan kilitler.
+- [Duman Dedektörü](https://akilliev.emrecanacik.com.tr/urunler/duman-dedektoru/): Duman algılayınca hem evde hem telefonunuzda alarm verir.
+- [Ev Merkezi](https://akilliev.emrecanacik.com.tr/urunler/ev-merkezi/): Bütün cihazları birbirine bağlar, sahneleri çalıştırır.
+- [İletişim](https://akilliev.emrecanacik.com.tr/iletisim/): Formu doldurun, listenize eklediğiniz ürünler de mesajınızla birlikte gelsin.
+
+## English pages
+
+- [Home](https://akilliev.emrecanacik.com.tr/en/): We help you set up a home where lights, heating, doors and cameras are run from one place.
+- [Rooms](https://akilliev.emrecanacik.com.tr/en/rooms/): Every room needs something different. We look at what you want first, then choose the devices.
+- [Products](https://akilliev.emrecanacik.com.tr/en/products/): Six basic devices. They all connect to the same hub and you can add them in any order.
+- [Smart Bulb](https://akilliev.emrecanacik.com.tr/en/products/smart-bulb/): A bulb that changes brightness and tone with the time of day.
+- [Smart Plug](https://akilliev.emrecanacik.com.tr/en/products/smart-plug/): Switches whatever you plug in and shows the power it uses.
+- [Indoor Camera](https://akilliev.emrecanacik.com.tr/en/products/indoor-camera/): Alerts you to movement while you are out and turns itself off when you are back.
+- [Smart Lock](https://akilliev.emrecanacik.com.tr/en/products/smart-lock/): Opens with a card, code or phone, and locks behind you.
+- [Smoke Detector](https://akilliev.emrecanacik.com.tr/en/products/smoke-detector/): Sounds the alarm at home and on your phone when it senses smoke.
+- [Home Hub](https://akilliev.emrecanacik.com.tr/en/products/home-hub/): Connects every device and runs your scenes.
+- [Contact Us](https://akilliev.emrecanacik.com.tr/en/contact/): Fill in the form and the products on your list will come along with your message.
