@@ -19,7 +19,7 @@ const kareler = dil === 'tr'
   <div class="fotolar" id="ana-foto">
     {kareler.map((x, i) => (
       <Image class:list={['kare', i === 0 && 'etkin']} src={x.g} alt={x.a} data-kare={x.a} aria-hidden={i === 0 ? 'false' : 'true'} style={`object-position:${x.k}`}
-        widths={[420, 640, 828, 1180]} sizes="(min-width: 64rem) 65vw, 100vw" quality={i === 0 ? 62 : 66}
+        widths={[420, 640, 828, 1180]} sizes="(min-width: 60rem) 65vw, 100vw" quality={i === 0 ? 62 : 66}
         loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : 'low'} decoding="async" />
     ))}
   </div>
@@ -50,7 +50,7 @@ const kareler = dil === 'tr'
   .metin { max-width: 23rem; margin-block: var(--b4) var(--b6); color: var(--arduvaz-yazi); }
   .ok-yeri { position: absolute; right: var(--kenar); top: calc(var(--dokunma) / -2 + 4px); }
 
-  @media (min-width: 64rem) {
+  @media (min-width: 60rem) {
     .kahraman { height: clamp(42rem, 56.7vw, 51rem); }
     .fotolar { position: absolute; inset: 0 0 0 35.4%; height: auto; }
     .fotolar::after { background: var(--perde), linear-gradient(90deg, rgb(44 54 63 / 0.72), rgb(44 54 63 / 0.4) 34%, rgb(44 54 63 / 0) 58%); }

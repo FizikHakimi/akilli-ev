@@ -76,6 +76,6 @@ const adlar = Object.fromEntries(urunler.map((u) => [u.id, u.ad[dil]]));
   .listem :global(li) { padding-block: var(--b1); font-weight: 600; }
   .listem ul:empty { display: none; }
   .listem ul:not(:empty) + p { display: none; }
-  @media (min-width: 64rem) { .form-yeri { grid-column: 1 / 8; } .yan { grid-column: 9 / -1; } }
+  @media (min-width: 60rem) { .form-yeri { grid-column: 1 / 8; } .yan { grid-column: 9 / -1; } }
 </style>
 <script>import '../betikler/form';</script>

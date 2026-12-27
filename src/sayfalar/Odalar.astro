@@ -19,7 +19,7 @@ const m = metinler[dil].odalarSayfasi;
   <div class="bolum kap liste">
     {odalar.map((o, i) => (
       <article class:list={['izgara', 'oda', i % 2 && 'ters']} id={o.id} data-belir>
-        <div class="cerceve"><Image src={o.gorsel} alt={o.alt[dil]} style={`object-position:${o.konum}`} widths={[360, 640, 900, 1180]} sizes="(min-width: 64rem) 580px, 100vw" quality={66} loading="lazy" /></div>
+        <div class="cerceve"><Image src={o.gorsel} alt={o.alt[dil]} style={`object-position:${o.konum}`} widths={[360, 640, 900, 1180]} sizes="(min-width: 60rem) 580px, 100vw" quality={66} loading="lazy" /></div>
         <div class="yazi">
           <h2 class="baslik">{o.ad[dil]}</h2>
           <p>{o.uzun[dil]}</p>
@@ -45,7 +45,7 @@ const m = metinler[dil].odalarSayfasi;
   li a:hover { text-decoration: underline; text-underline-offset: 5px; }
   li :global(svg) { color: var(--yesil-koyu); }
   .bosluk { height: var(--bolum); }
-  @media (min-width: 64rem) {
+  @media (min-width: 60rem) {
     .oda .cerceve { grid-column: 1 / 7; margin: 0; }
     .cerceve::before { inset: 1.75rem -1.5rem -2rem 2rem; }
     .oda .yazi { grid-column: 8 / -1; }

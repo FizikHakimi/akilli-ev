@@ -25,7 +25,7 @@ const kareler = [
       <p class="alt-baslik">{b.alt}</p>
       <div class="cerceve">
         <div class="fotolar" id="oda-foto">
-          {kareler.map((x, i) => <Image class:list={['kare', i === 0 && 'etkin']} src={x.g} alt={x.a} data-kare={x.a} aria-hidden={i === 0 ? 'false' : 'true'} style={`object-position:${x.k}`} widths={[360, 640, 900, 1180]} sizes="(min-width: 64rem) 580px, 100vw" quality={66} loading="lazy" />)}
+          {kareler.map((x, i) => <Image class:list={['kare', i === 0 && 'etkin']} src={x.g} alt={x.a} data-kare={x.a} aria-hidden={i === 0 ? 'false' : 'true'} style={`object-position:${x.k}`} widths={[360, 640, 900, 1180]} sizes="(min-width: 60rem) 580px, 100vw" quality={66} loading="lazy" />)}
         </div>
         <div class="ok-yeri"><Oklar onceki={m.onceki} sonraki={m.sonraki} kontrol="oda-foto" /></div>
         <p class="gizli" aria-live="polite" data-durum></p>
@@ -34,7 +34,7 @@ const kareler = [
     <ul class="odalar" tabindex="0" aria-label={m.menu.odalar}>
       {odalar.slice(0, 3).map((o) => (
         <li data-belir><article>
-          <Image src={o.gorsel} alt={o.alt[dil]} style={`object-position:${o.konum}`} widths={[200, 400, 640]} sizes="(min-width: 64rem) 193px, 85vw" quality={66} loading="lazy" />
+          <Image src={o.gorsel} alt={o.alt[dil]} style={`object-position:${o.konum}`} widths={[200, 400, 640]} sizes="(min-width: 60rem) 193px, 85vw" quality={66} loading="lazy" />
           <div class="yazi">
             <h3>{o.ad[dil]}</h3>
             <p>{o.kisa[dil]}</p>
@@ -65,8 +65,8 @@ const kareler = [
   .yazi a:hover { text-decoration: underline; text-underline-offset: 5px; }
   .yazi a:hover :global(svg) { transform: translateX(4px); }
 
-  @media (min-width: 40rem) and (max-width: 63.99rem) { .fotolar { aspect-ratio: 16 / 9; } }
-  @media (min-width: 64rem) {
+  @media (min-width: 40rem) and (max-width: 59.99rem) { .fotolar { aspect-ratio: 16 / 9; } }
+  @media (min-width: 60rem) {
     .sol { grid-column: 1 / 7; }
     .cerceve { margin: 2.6rem 0 0; }
     .cerceve::before { inset: 1.75rem -1.5rem -2rem 2rem; }
@@ -78,4 +78,5 @@ const kareler = [
     .yazi { margin: 0; padding: 0.25rem 0 0; background: none; }
     .yazi p { font-size: 0.9375rem; line-height: 1.45; }
   }
+  @media (min-width: 60rem) and (max-width: 75rem) { .odalar { gap: var(--b6); padding-left: 2.75rem; } article { gap: var(--b4); } article :global(img) { flex-basis: 8.5rem; width: 8.5rem; height: 11rem; } }
 </style>

@@ -42,14 +42,14 @@ const simdi = (ad: SayfaAdi) => (etkin === ad ? 'page' : undefined);
   .menu-buton[aria-current] { background: var(--yesil-basili); }
   :global(.logo) { position: relative; z-index: 2; }
 
-  @media (max-width: 63.99rem) {
+  @media (max-width: 59.99rem) {
     :global(.js) .menu { visibility: hidden; opacity: 0; transform: translateY(-12px); transition: opacity var(--hizli), transform var(--hizli) var(--egri), visibility 0s var(--hizli); }
     :global(.js) .menu.acik { visibility: visible; opacity: 1; transform: none; transition-delay: 0s; }
     :global(html:not(.js)) .menu { position: static; padding: 0; background: none; }
     :global(html:not(.js)) .ust-ic { flex-wrap: wrap; background: var(--arduvaz); }
     :global(html:not(.js)) .hamburger { display: none; }
   }
-  @media (min-width: 64rem) {
+  @media (min-width: 60rem) {
     .ust { border: 0; padding-top: 2.375rem; }
     .hamburger { display: none; }
     .menu { position: static; padding: 0; background: none; overflow: visible; }
@@ -63,7 +63,7 @@ const simdi = (ad: SayfaAdi) => (etkin === ad ? 'page' : undefined);
 <script>
   const dugme = document.querySelector<HTMLButtonElement>('.hamburger')!;
   const menu = document.getElementById('menu')!;
-  const genis = matchMedia('(min-width: 64rem)');
+  const genis = matchMedia('(min-width: 60rem)');
   const ayarla = (acik: boolean) => {
     dugme.setAttribute('aria-expanded', String(acik));
     dugme.setAttribute('aria-label', acik ? dugme.dataset.kapat! : dugme.dataset.ac!);

@@ -18,7 +18,7 @@ const adlar = [m.isik, m.perde, m.isi, m.kapi, m.kamera];
 <section class="bolum sahne" id="sahne" data-sahne="sabah" aria-labelledby="sahne-baslik">
   <div class="kap izgara">
     <div class="oda" data-belir>
-      <Image src={oda} alt={T ? 'Seçilen sahneye göre aydınlanan salon' : 'Living room lit by the chosen scene'} widths={[360, 640, 900, 1180]} sizes="(min-width: 64rem) 680px, 100vw" quality={66} loading="lazy" />
+      <Image src={oda} alt={T ? 'Seçilen sahneye göre aydınlanan salon' : 'Living room lit by the chosen scene'} widths={[360, 640, 900, 1180]} sizes="(min-width: 60rem) 680px, 100vw" quality={66} loading="lazy" />
       <span class="gece"></span><span class="lamba"></span>
     </div>
     <div class="panel">
@@ -53,7 +53,7 @@ const adlar = [m.isik, m.perde, m.isi, m.kapi, m.kamera];
   dl { margin-top: var(--b5); }
   dl div { display: flex; justify-content: space-between; gap: var(--b4); padding-block: var(--b3); border-bottom: 1px solid var(--cizgi); }
   dd { font-weight: 600; color: var(--baslik); font-variant-numeric: tabular-nums; }
-  @media (min-width: 64rem) { .oda { grid-column: 1 / 8; } .panel { grid-column: 8 / -1; padding-left: var(--b5); } }
+  @media (min-width: 60rem) { .oda { grid-column: 1 / 8; } .panel { grid-column: 8 / -1; padding-left: var(--b5); } }
 </style>
 <script>
   const s = document.getElementById('sahne')!;

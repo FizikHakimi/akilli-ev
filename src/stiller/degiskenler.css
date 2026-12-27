@@ -63,4 +63,4 @@
 }
 
 @media (min-width: 48rem) { :root { --kenar: 2.5rem; } }
-@media (min-width: 64rem) { :root { --kenar: 4rem; } }
+@media (min-width: 60rem) { :root { --kenar: 4rem; } }
