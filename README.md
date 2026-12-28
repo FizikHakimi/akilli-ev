@@ -4,6 +4,8 @@ Işık, ısı ve güvenlik cihazlarını oda oda tanıtan, Türkçe ve İngilizc
 
 **Canlı site:** https://akilliev.emrecanacik.com.tr
 
+**Tanıtım videosu:** https://youtu.be/FP-u8EB0vlU
+
 ## Sayfalar
 
 | Türkçe | English |
